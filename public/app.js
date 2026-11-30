@@ -38,7 +38,7 @@
       langHeading: 'अपनी भाषा चुनें',
       contactHeading: 'आपका ध्यान कौन रखता है?',
       voiceGreeting: 'बड़ा बटन दबाएं और बताएं कि फ़ोन या मैसेज में क्या पूछा जा रहा है।',
-      micIdle: 'बोलने के लिए दबाएं',
+      micIdle: 'दबाकर बोलें',
       micListening: 'सुन रहा हूँ',
       micSpeaking: 'बोल रहा हूँ',
       wakeReadyReply: 'जी, मैं सुन रहा हूँ। बताइए फ़ोन या मैसेज में क्या कहा जा रहा है?',
@@ -66,9 +66,9 @@
       langHeading: 'ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
       contactHeading: 'ನಿಮ್ಮ ಕಾಳಜಿ ಯಾರು ವಹಿಸುತ್ತಾರೆ?',
       voiceGreeting: 'ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿ, ಕರೆ ಅಥವಾ ಮೆಸೇಜ್‌ನಲ್ಲಿ ಏನು ಕೇಳುತ್ತಿದ್ದಾರೆಂದು ಹೇಳಿ.',
-      micIdle: 'ಮಾತನಾಡಲು ಒತ್ತಿ',
-      micListening: 'ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ',
-      micSpeaking: 'ಹೇಳುತ್ತಿದ್ದೇನೆ',
+      micIdle: 'ಒತ್ತಿ ಮಾತಾಡಿ',
+      micListening: 'ಕೇಳುತ್ತಿರುವೆ',
+      micSpeaking: 'ಹೇಳುತ್ತಿರುವೆ',
       wakeReadyReply: 'ಹೇಳಿ, ನಾನು ಕೇಳುತ್ತಿದ್ದೇನೆ. ಕರೆ ಅಥವಾ ಮೆಸೇಜ್‌ನಲ್ಲಿ ಏನು ಕೇಳುತ್ತಿದ್ದಾರೆ?',
       wakeReadyPhonetic: 'Heli, naanu keluttiddene. Kare athava message nalli enu keluttiddaare?',
       quickPlaceholder: 'ಅಥವಾ ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ: ಪಾರ್ಸೆಲ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲು ಒಟಿಪಿ ಕೇಳುತ್ತಿದ್ದಾರೆ',
@@ -94,7 +94,7 @@
       langHeading: 'உங்கள் மொழியைத் தேர்ந்தெடுக்கவும்',
       contactHeading: 'உங்களை யார் கவனிக்கிறார்கள்?',
       voiceGreeting: 'பெரிய பொத்தானைத் தட்டி, அழைப்பு அல்லது செய்தியில் என்ன கேட்கிறார்கள் என்று சொல்லுங்கள்.',
-      micIdle: 'பேசத் தட்டவும்',
+      micIdle: 'பேச தட்டவும்',
       micListening: 'கேட்கிறேன்',
       micSpeaking: 'பேசுகிறேன்',
       wakeReadyReply: 'இதோ கேட்கிறேன். அழைப்பில் அல்லது செய்தியில் என்ன கேட்டார்கள் என்று சொல்லுங்கள்.',
@@ -122,7 +122,7 @@
       langHeading: 'మీ భాషను ఎంచుకోండి',
       contactHeading: 'మిమ్మల్ని ఎవరు చూసుకుంటారు?',
       voiceGreeting: 'పెద్ద బటన్ నొక్కి, ఫోన్ లేదా మెసేజ్‌లో ఏమి అడుగుతున్నారో చెప్పండి.',
-      micIdle: 'మాట్లాడటానికి నొక్కండి',
+      micIdle: 'నొక్కి చెప్పండి',
       micListening: 'వింటున్నాను',
       micSpeaking: 'చెబుతున్నాను',
       wakeReadyReply: 'నేను వింటున్నాను. కాల్‌లో లేదా మెసేజ్‌లో ఏమి అడుగుతున్నారో చెప్పండి.',
@@ -150,9 +150,9 @@
       langHeading: 'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക',
       contactHeading: 'നിങ്ങളെ ആരാണ് ശ്രദ്ധിക്കുന്നത്?',
       voiceGreeting: 'വലിയ ബട്ടൺ അമർത്തി ഫോണിലോ മെസ്സേജിലോ എന്താണ് ചോദിക്കുന്നതെന്ന് പറയൂ.',
-      micIdle: 'സംസാരിക്കാൻ അമർത്തുക',
+      micIdle: 'തൊട്ട് പറയൂ',
       micListening: 'കേൾക്കുന്നു',
-      micSpeaking: 'സംസാരിക്കുന്നു',
+      micSpeaking: 'പറയുന്നു',
       wakeReadyReply: 'ഞാൻ കേൾക്കുന്നുണ്ട്. വിളിച്ചയാൾ എന്താണ് ചോദിച്ചതെന്ന് പറയൂ.',
       wakeReadyPhonetic: 'Njaan kelkkunnundu. Vilichayaal enthaanu chodhichathennu parayoo.',
       quickPlaceholder: 'അല്ലെങ്കിൽ ഇവിടെ ടൈപ്പ് ചെയ്യൂ: പാഴ്സൽ ക്യാൻസൽ ചെയ്യാൻ ഒ.ടി.പി ചോദിക്കുന്നു',
@@ -173,18 +173,58 @@
   };
 
   const WAKE_PHRASE_PATTERNS = [
+    // English
     'hey kiddo',
     'hey kido',
+    'hi kiddo',
+    'a kiddo',
     'kiddo',
+    // Hindi (Devanagari + Romanized)
     'suno baccha',
     'suno bacha',
+    'सुनो बच्चा',
+    'सुनो बच्चे',
+    'सुनो बच्‍चा',
+    'बच्चा',
+    'हे किड्डो',
+    'हे किडो',
+    // Kannada (Kannada script + Romanized)
     'nodu putta',
+    'ನೋಡು ಪುಟ್ಟ',
+    'ನೋಡು ಪುಟ್ಟಾ',
+    'ನೋಡು ಪುಟ್ಟಿ',
+    'ನೋಡುಪುಟ್ಟ',
+    'ಪುಟ್ಟ',
+    'ಪುಟ್ಟಾ',
+    'ಹೇ ಕಿಡ್ಡೋ',
+    'ಹೇ ಕಿಡೋ',
+    // Tamil (Tamil script + Romanized)
     'paaru kannu',
     'paru kannu',
+    'பாரு கண்ணு',
+    'பாரு கண்ணா',
+    'கண்ணு',
+    'ஹே கிட்டோ',
+    'ஹே கிடோ',
+    // Telugu (Telugu script + Romanized)
     'choodu bangaram',
     'chudu bangaram',
+    'చూడు బంగారం',
+    'చూడు బంగారు',
+    'బంగారం',
+    'హే కిడ్డో',
+    'హే కిడో',
+    // Malayalam (Malayalam script + Romanized)
     'kelkku ponnu',
-    'kelku ponnu'
+    'kelku ponnu',
+    'കേൾക്കൂ പൊന്നു',
+    'കേൾക്കു പൊന്നു',
+    'കേൾക്കൂ പൊന്നൂ',
+    'കേൾക്ക് പൊന്നു',
+    'കേൾക്കു പൊന്നേ',
+    'പൊന്നു',
+    'പൊന്നേ',
+    'ഹേ കിഡ്ഡോ'
   ];
 
   const STORAGE_KEY = 'hey_kiddo_preferences_v1';
@@ -570,68 +610,80 @@
   }
 
   function speakWithSpeechSynthesis(text, langCode, phoneticSpeech, englishFallback, token) {
-    if (token !== activePlaybackToken || !('speechSynthesis' in window)) {
-      return;
-    }
-
-    const targetLang = langCode || state.language || 'en-IN';
-    const isEnglish = targetLang.toLowerCase().startsWith('en');
-    const nativeVoice = findNativeVoice(targetLang);
-
-    let speechPayload = '';
-    let chosenVoice = null;
-    let utteranceLang = targetLang;
-    let speechRate = 0.94;
-
-    if (nativeVoice) {
-      chosenVoice = nativeVoice;
-      utteranceLang = targetLang;
-      speechPayload = text;
-      speechRate = isEnglish ? 0.94 : 0.93;
-    } else if (isEnglish) {
-      chosenVoice = findEnglishFallbackVoice();
-      utteranceLang = chosenVoice?.lang || 'en-IN';
-      speechPayload = text || phoneticSpeech || englishFallback;
-      speechRate = 0.94;
-    } else {
-      chosenVoice = findEnglishFallbackVoice();
-      utteranceLang = chosenVoice?.lang || 'en-IN';
-      speechPayload = phoneticSpeech || englishFallback;
-      speechRate = 0.92;
-    }
-
-    if (!speechPayload) {
-      return;
-    }
-
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(speechPayload);
-      if (chosenVoice) {
-        utterance.voice = chosenVoice;
+    return new Promise((resolve) => {
+      if (token !== activePlaybackToken || !('speechSynthesis' in window)) {
+        resolve();
+        return;
       }
-      utterance.lang = utteranceLang;
-      utterance.rate = speechRate;
-      utterance.pitch = 1.0;
 
-      utterance.onstart = () => {
-        if (token === activePlaybackToken) {
-          setSpeakingVisual(true);
+      const targetLang = langCode || state.language || 'en-IN';
+      const isEnglish = targetLang.toLowerCase().startsWith('en');
+      const nativeVoice = findNativeVoice(targetLang);
+
+      let speechPayload = '';
+      let chosenVoice = null;
+      let utteranceLang = targetLang;
+      let speechRate = 0.94;
+
+      if (nativeVoice) {
+        chosenVoice = nativeVoice;
+        utteranceLang = targetLang;
+        speechPayload = text;
+        speechRate = isEnglish ? 0.94 : 0.93;
+      } else if (isEnglish) {
+        chosenVoice = findEnglishFallbackVoice();
+        utteranceLang = chosenVoice?.lang || 'en-IN';
+        speechPayload = text || phoneticSpeech || englishFallback;
+        speechRate = 0.94;
+      } else {
+        chosenVoice = findEnglishFallbackVoice();
+        utteranceLang = chosenVoice?.lang || 'en-IN';
+        speechPayload = phoneticSpeech || englishFallback;
+        speechRate = 0.92;
+      }
+
+      if (!speechPayload) {
+        resolve();
+        return;
+      }
+
+      let settled = false;
+      const done = () => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(safetyTimer);
+          if (token === activePlaybackToken) {
+            setSpeakingVisual(false);
+          }
+          resolve();
         }
       };
 
-      const finishSpeaking = () => {
-        if (token === activePlaybackToken) {
-          setSpeakingVisual(false);
-        }
-      };
+      const safetyTimer = setTimeout(done, 15000);
 
-      utterance.onend = finishSpeaking;
-      utterance.onerror = finishSpeaking;
-      window.speechSynthesis.speak(utterance);
-    } catch (_err) {
-      // Subtitles are always shown on screen even if OS speech playback fails.
-    }
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(speechPayload);
+        if (chosenVoice) {
+          utterance.voice = chosenVoice;
+        }
+        utterance.lang = utteranceLang;
+        utterance.rate = speechRate;
+        utterance.pitch = 1.0;
+
+        utterance.onstart = () => {
+          if (token === activePlaybackToken) {
+            setSpeakingVisual(true);
+          }
+        };
+
+        utterance.onend = done;
+        utterance.onerror = done;
+        window.speechSynthesis.speak(utterance);
+      } catch (_err) {
+        done();
+      }
+    });
   }
 
   async function speakText(
@@ -674,13 +726,28 @@
     }
 
     // Tier 3: Browser SpeechSynthesis with phonetic fallback
-    speakWithSpeechSynthesis(text, langCode, phoneticSpeech, englishFallback, token);
+    await speakWithSpeechSynthesis(text, langCode, phoneticSpeech, englishFallback, token);
   }
 
   // Speech Recognition (Direct Tap + Optional Wake Phrase Listener)
   const SpeechRecognitionCtor = window.SpeechRecognition || window.webkitSpeechRecognition;
   let activeRecognition = null;
   let wakeRecognition = null;
+  let wakeDebounceTimer = null;
+  let directCaptureSilenceTimer = null;
+  let directCaptureInitialTimer = null;
+
+  function clearCaptureTimers() {
+    clearTimeout(directCaptureSilenceTimer);
+    clearTimeout(directCaptureInitialTimer);
+    directCaptureSilenceTimer = null;
+    directCaptureInitialTimer = null;
+  }
+
+  function clearWakeDebounce() {
+    clearTimeout(wakeDebounceTimer);
+    wakeDebounceTimer = null;
+  }
 
   function setListeningVisual(listening) {
     const ui = LANGUAGE_UI[state.language] || LANGUAGE_UI['en-IN'];
@@ -692,11 +759,13 @@
   }
 
   function stopWakeListener() {
+    clearWakeDebounce();
     state.wakeListenerEnabled = false;
     el.wakeListenerToggle.setAttribute('aria-pressed', 'false');
     if (wakeRecognition) {
       try {
         wakeRecognition.onend = null;
+        wakeRecognition.onerror = null;
         wakeRecognition.stop();
       } catch (_err) {
         // Ignore stop errors.
@@ -713,22 +782,27 @@
     }
 
     if (state.isListening && activeRecognition) {
+      clearCaptureTimers();
       try {
         activeRecognition.stop();
       } catch (_err) {
         // Ignore.
       }
-      setListeningVisual(false);
       return;
     }
+
+    // Stop any playing TTS so the mic never records Hey Kiddo's own voice.
+    stopAllAudio();
 
     if (wakeRecognition) {
       try {
         wakeRecognition.onend = null;
+        wakeRecognition.onerror = null;
         wakeRecognition.stop();
       } catch (_err) {
         // Pause wake listener while actively capturing.
       }
+      wakeRecognition = null;
     }
 
     const recognition = new SpeechRecognitionCtor();
@@ -736,11 +810,29 @@
     recognition.lang = state.language;
     recognition.interimResults = true;
     recognition.maxAlternatives = 1;
-    recognition.continuous = false;
+    recognition.continuous = true;
 
     let finalTranscript = '';
+    let latestInterim = '';
+    let hasSubmitted = false;
     el.voiceSupportNote.textContent = '';
     setListeningVisual(true);
+
+    const stopAndFinalize = () => {
+      clearCaptureTimers();
+      try {
+        recognition.stop();
+      } catch (_err) {
+        // Ignore stop error if already ended.
+      }
+    };
+
+    // Allow elders 9 seconds to start speaking, and 3.2 seconds of pause after speaking before auto-submitting.
+    directCaptureInitialTimer = setTimeout(() => {
+      if (!finalTranscript.trim() && !latestInterim.trim()) {
+        stopAndFinalize();
+      }
+    }, 9000);
 
     recognition.onresult = (event) => {
       let interim = '';
@@ -752,39 +844,68 @@
           interim += piece;
         }
       }
-      const combined = (finalTranscript || interim).trim();
+      latestInterim = interim;
+      const combined = `${finalTranscript} ${latestInterim}`.trim();
       if (combined) {
         el.liveTranscript.textContent = combined;
+        clearTimeout(directCaptureInitialTimer);
+        clearTimeout(directCaptureSilenceTimer);
+        directCaptureSilenceTimer = setTimeout(stopAndFinalize, 3200);
       }
     };
 
     recognition.onerror = (event) => {
-      setListeningVisual(false);
       if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        clearCaptureTimers();
+        setListeningVisual(false);
         el.voiceSupportNote.textContent =
           'Microphone access was turned off. Allow microphone permission or tap any card below.';
-      } else if (event.error === 'no-speech') {
+      } else if (event.error === 'no-speech' && !finalTranscript.trim() && !latestInterim.trim()) {
         el.voiceSupportNote.textContent =
           'I did not hear anything clearly. Tap the mic again or choose a scenario below.';
       }
     };
 
     recognition.onend = () => {
+      clearCaptureTimers();
+      if (activeRecognition === recognition) {
+        activeRecognition = null;
+      }
       setListeningVisual(false);
-      const spoken = finalTranscript.trim();
-      if (spoken) {
+      const spoken = `${finalTranscript} ${latestInterim}`.trim();
+      if (spoken && !hasSubmitted) {
+        hasSubmitted = true;
         runSafetyCheck({ text: spoken, source: 'voice' });
       }
       if (state.wakeListenerEnabled) {
-        startWakeListener();
+        setTimeout(() => {
+          if (state.wakeListenerEnabled && !state.isListening) {
+            startWakeListener();
+          }
+        }, 300);
       }
     };
 
     try {
       recognition.start();
     } catch (_err) {
+      clearCaptureTimers();
       setListeningVisual(false);
     }
+  }
+
+  function findWakeMatchInResult(result) {
+    if (!result) return null;
+    for (let j = 0; j < result.length; j += 1) {
+      const candidate = (result[j]?.transcript || '').trim();
+      if (!candidate) continue;
+      const lower = candidate.toLowerCase();
+      const matchedWake = WAKE_PHRASE_PATTERNS.find((phrase) => lower.includes(phrase));
+      if (matchedWake) {
+        return { transcript: candidate, lower, matchedWake };
+      }
+    }
+    return null;
   }
 
   function startWakeListener() {
@@ -792,6 +913,17 @@
       el.voiceSupportNote.textContent =
         'Hands-free wake listening works in Chrome or Edge with microphone permission.';
       return;
+    }
+
+    if (wakeRecognition) {
+      try {
+        wakeRecognition.onend = null;
+        wakeRecognition.onerror = null;
+        wakeRecognition.stop();
+      } catch (_err) {
+        // Ignore cleanup errors.
+      }
+      wakeRecognition = null;
     }
 
     state.wakeListenerEnabled = true;
@@ -803,46 +935,86 @@
     wakeRecognition = recognition;
     recognition.lang = state.language;
     recognition.continuous = true;
-    recognition.interimResults = false;
+    recognition.interimResults = true;
+    recognition.maxAlternatives = 3;
 
-    recognition.onresult = (event) => {
-      const latest = event.results[event.results.length - 1]?.[0]?.transcript || '';
-      const lower = latest.toLowerCase().trim();
-      if (!lower) return;
+    let wakeTriggered = false;
 
-      const matchedWake = WAKE_PHRASE_PATTERNS.find((phrase) => lower.includes(phrase));
-      if (matchedWake) {
-        const remainder = lower.replace(matchedWake, '').trim();
-        el.liveTranscript.textContent = latest.trim();
-        if (remainder.length > 6) {
-          runSafetyCheck({ text: latest.trim(), source: 'wake-voice' });
-        } else {
-          speakText(
-            ui.wakeReadyReply,
-            state.language,
-            ui.wakeReadyPhonetic,
-            LANGUAGE_UI['en-IN'].wakeReadyReply
-          );
+    const triggerWakeAction = async (match) => {
+      if (wakeTriggered || state.isListening || !state.wakeListenerEnabled) return;
+      clearWakeDebounce();
+      wakeTriggered = true;
+      el.liveTranscript.textContent = match.transcript;
+
+      try {
+        recognition.onend = null;
+        recognition.onerror = null;
+        recognition.stop();
+      } catch (_err) {
+        // Ignore stop errors.
+      }
+      if (wakeRecognition === recognition) {
+        wakeRecognition = null;
+      }
+
+      const remainder = match.lower.replace(match.matchedWake, '').trim();
+      if (remainder.length > 6) {
+        await runSafetyCheck({ text: match.transcript, source: 'wake-voice' });
+        if (state.wakeListenerEnabled && !state.isListening) {
+          startWakeListener();
+        }
+      } else {
+        await speakText(
+          ui.wakeReadyReply,
+          state.language,
+          ui.wakeReadyPhonetic,
+          LANGUAGE_UI['en-IN'].wakeReadyReply
+        );
+        if (state.wakeListenerEnabled) {
           startDirectVoiceCapture();
         }
       }
     };
 
-    recognition.onerror = () => {
-      if (state.wakeListenerEnabled) {
+    recognition.onresult = (event) => {
+      if (wakeTriggered || state.isListening) return;
+
+      const latestResult = event.results[event.results.length - 1];
+      const match = findWakeMatchInResult(latestResult);
+      if (!match) return;
+
+      clearWakeDebounce();
+      if (latestResult.isFinal) {
+        triggerWakeAction(match);
+      } else {
+        // Give the speaker 650ms to finish the rest of their sentence before triggering wake reply.
+        wakeDebounceTimer = setTimeout(() => {
+          triggerWakeAction(match);
+        }, 650);
+      }
+    };
+
+    recognition.onerror = (event) => {
+      if (!state.wakeListenerEnabled) return;
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed' || event.error === 'audio-capture') {
         el.voiceSupportNote.textContent =
           'Wake listening paused because the microphone could not stay open. Tap the mic button anytime.';
         stopWakeListener();
       }
+      // Transient 'no-speech' or 'aborted' errors will automatically restart via onend.
     };
 
     recognition.onend = () => {
-      if (state.wakeListenerEnabled && !state.isListening) {
-        try {
-          recognition.start();
-        } catch (_err) {
-          stopWakeListener();
-        }
+      clearWakeDebounce();
+      if (wakeRecognition === recognition) {
+        wakeRecognition = null;
+      }
+      if (state.wakeListenerEnabled && !state.isListening && !wakeTriggered) {
+        setTimeout(() => {
+          if (state.wakeListenerEnabled && !state.isListening) {
+            startWakeListener();
+          }
+        }, 250);
       }
     };
 

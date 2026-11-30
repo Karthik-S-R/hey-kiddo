@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'hey-kiddo-shell-v2';
+const CACHE_NAME = 'hey-kiddo-shell-v4';
 const AUDIO_CACHE_NAME = 'hey-kiddo-audio-v1';
 
 const APP_SHELL_ASSETS = [
