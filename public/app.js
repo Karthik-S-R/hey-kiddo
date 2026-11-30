@@ -9,20 +9,26 @@
       wakeLabel: 'Wake phrase:',
       langHeading: 'Choose your language',
       contactHeading: 'Who watches out for you?',
-      voiceGreeting: 'Tap the big button and tell me what the caller or message is asking.',
+      voiceGreeting: 'Tap the button and tell me what the caller or message is asking',
       micIdle: 'Tap to Speak',
-      micListening: 'Listening...',
-      micSpeaking: 'Speaking...',
+      micListening: 'Listening',
+      micSpeaking: 'Speaking',
       wakeReadyReply: 'I am right here with you. Tell me what the caller or message is asking.',
-      quickPlaceholder: 'Or type what they asked, like: Caller wants OTP to cancel parcel...',
+      wakeReadyPhonetic: 'I am right here with you. Tell me what the caller or message is asking.',
+      quickPlaceholder: 'Or type what they asked, e.g. Caller wants OTP to cancel parcel',
       quickSubmit: 'Check Now',
       subtitleCaption: 'What you shared',
       scannerHeading: 'Read My Screen or Messages',
-      scannerHelper: 'Share your screen or tap any message below—no copying or pasting needed.',
+      scannerHelper: 'Share your screen or tap any message below—no copying needed',
       captureBtn: 'Share Screen to Check',
-      scenariosHeading: 'Try Common Situations (7 Scenarios)',
-      scenariosHelper: 'Tap any card to hear how Hey Kiddo protects you in real time.',
-      sosAlertBanner: 'I have alerted your Trusted Contact so they can call you right back.'
+      scenariosHeading: 'Try Common Situations',
+      scenariosHelper: 'Tap any card to hear how Hey Kiddo protects you',
+      sosAlertBanner: 'Alert sent to your Trusted Contact for a quick callback',
+      linksFoundTitle: 'Links found in this message:',
+      wakeListenerBtn: 'Listen for wake phrase',
+      voiceRepliesOn: 'Voice replies: On',
+      voiceRepliesMuted: 'Voice replies: Muted',
+      replayAdviceBtn: 'Hear advice again'
     },
     'hi-IN': {
       wakePhrase: 'Suno Baccha',
@@ -33,18 +39,24 @@
       contactHeading: 'आपका ध्यान कौन रखता है?',
       voiceGreeting: 'बड़ा बटन दबाएं और बताएं कि फ़ोन या मैसेज में क्या पूछा जा रहा है।',
       micIdle: 'बोलने के लिए दबाएं',
-      micListening: 'सुन रहा हूँ...',
-      micSpeaking: 'बोल रहा हूँ...',
+      micListening: 'सुन रहा हूँ',
+      micSpeaking: 'बोल रहा हूँ',
       wakeReadyReply: 'जी, मैं सुन रहा हूँ। बताइए फ़ोन या मैसेज में क्या कहा जा रहा है?',
-      quickPlaceholder: 'या लिखें कि उन्होंने क्या पूछा, जैसे: डिलीवरी कैंसल के लिए ओटीपी मांग रहे हैं...',
+      wakeReadyPhonetic: 'Jee, main sun raha hoon. Bataaiye phone ya message mein kya kaha jaa raha hai?',
+      quickPlaceholder: 'या लिखें कि उन्होंने क्या पूछा, जैसे: डिलीवरी कैंसल के लिए ओटीपी मांग रहे हैं',
       quickSubmit: 'अभी जांचें',
       subtitleCaption: 'आपने जो बताया',
       scannerHeading: 'मेरी स्क्रीन या संदेश पढ़ें',
       scannerHelper: 'अपनी स्क्रीन दिखाएं या नीचे दिए किसी भी संदेश को छुएं—कॉपी-पेस्ट की जरूरत नहीं।',
       captureBtn: 'जांचने के लिए स्क्रीन दिखाएं',
-      scenariosHeading: 'आम स्थितियां आज़माएं (7 उदाहरण)',
+      scenariosHeading: 'आम स्थितियां आज़माएं',
       scenariosHelper: 'किसी भी कार्ड को दबाकर सुनें कि Hey Kiddo आपकी मदद कैसे करता है।',
-      sosAlertBanner: 'मैंने आपके विश्वसनीय परिवारजन को तुरंत सूचना भेज दी है।'
+      sosAlertBanner: 'मैंने आपके विश्वसनीय परिवारजन को तुरंत सूचना भेज दी है।',
+      linksFoundTitle: 'इस संदेश में मिले लिंक:',
+      wakeListenerBtn: 'पुकारने का शब्द सुनें',
+      voiceRepliesOn: 'आवाज़ में जवाब: चालू',
+      voiceRepliesMuted: 'आवाज़ में जवाब: बंद',
+      replayAdviceBtn: 'सलाह फिर से सुनें'
     },
     'kn-IN': {
       wakePhrase: 'Nodu Putta',
@@ -55,18 +67,24 @@
       contactHeading: 'ನಿಮ್ಮ ಕಾಳಜಿ ಯಾರು ವಹಿಸುತ್ತಾರೆ?',
       voiceGreeting: 'ದೊಡ್ಡ ಬಟನ್ ಒತ್ತಿ, ಕರೆ ಅಥವಾ ಮೆಸೇಜ್‌ನಲ್ಲಿ ಏನು ಕೇಳುತ್ತಿದ್ದಾರೆಂದು ಹೇಳಿ.',
       micIdle: 'ಮಾತನಾಡಲು ಒತ್ತಿ',
-      micListening: 'ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ...',
-      micSpeaking: 'ಹೇಳುತ್ತಿದ್ದೇನೆ...',
+      micListening: 'ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ',
+      micSpeaking: 'ಹೇಳುತ್ತಿದ್ದೇನೆ',
       wakeReadyReply: 'ಹೇಳಿ, ನಾನು ಕೇಳುತ್ತಿದ್ದೇನೆ. ಕರೆ ಅಥವಾ ಮೆಸೇಜ್‌ನಲ್ಲಿ ಏನು ಕೇಳುತ್ತಿದ್ದಾರೆ?',
-      quickPlaceholder: 'ಅಥವಾ ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ: ಪಾರ್ಸೆಲ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲು ಒಟಿಪಿ ಕೇಳುತ್ತಿದ್ದಾರೆ...',
+      wakeReadyPhonetic: 'Heli, naanu keluttiddene. Kare athava message nalli enu keluttiddaare?',
+      quickPlaceholder: 'ಅಥವಾ ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ: ಪಾರ್ಸೆಲ್ ಕ್ಯಾನ್ಸಲ್ ಮಾಡಲು ಒಟಿಪಿ ಕೇಳುತ್ತಿದ್ದಾರೆ',
       quickSubmit: 'ಈಗ ಪರಿಶೀಲಿಸಿ',
       subtitleCaption: 'ನೀವು ಹೇಳಿದ್ದು',
       scannerHeading: 'ನನ್ನ ಪರದೆ ಅಥವಾ ಮೆಸೇಜ್ ಓದಿ',
       scannerHelper: 'ಪರದೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಿ ಅಥವಾ ಕೆಳಗಿನ ಮೆಸೇಜ್ ಒತ್ತಿ—ಕಾಪಿ-ಪೇಸ್ಟ್ ಬೇಕಾಗಿಲ್ಲ.',
       captureBtn: 'ಪರಿಶೀಲಿಸಲು ಪರದೆ ತೋರಿಸಿ',
-      scenariosHeading: 'ಸಾಮಾನ್ಯ ಸನ್ನಿವೇಶಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ (7 ಉದಾಹರಣೆಗಳು)',
+      scenariosHeading: 'ಸಾಮಾನ್ಯ ಸನ್ನಿವೇಶಗಳನ್ನು ಪರೀಕ್ಷಿಸಿ',
       scenariosHelper: 'Hey Kiddo ಹೇಗೆ ರಕ್ಷಿಸುತ್ತದೆ ಎಂದು ಕೇಳಲು ಯಾವುದೇ ಕಾರ್ಡ್ ಒತ್ತಿ.',
-      sosAlertBanner: 'ನಿಮ್ಮ ಕುಟುಂಬದ ರಕ್ಷಕರಿಗೆ ಈಗಲೇ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಿದೆ.'
+      sosAlertBanner: 'ನಿಮ್ಮ ಕುಟುಂಬದ ರಕ್ಷಕರಿಗೆ ಈಗಲೇ ಎಚ್ಚರಿಕೆ ಕಳುಹಿಸಲಾಗಿದೆ.',
+      linksFoundTitle: 'ಈ ಸಂದೇಶದಲ್ಲಿ ಕಂಡುಬಂದ ಲಿಂಕ್‌ಗಳು:',
+      wakeListenerBtn: 'ಕರೆಯುವ ಮಾತಿಗಾಗಿ ಕೇಳಿ',
+      voiceRepliesOn: 'ಧ್ವನಿ ಉತ್ತರ: ಆನ್',
+      voiceRepliesMuted: 'ಧ್ವನಿ ಉತ್ತರ: ಮ್ಯೂಟ್',
+      replayAdviceBtn: 'ಸಲಹೆಯನ್ನು ಮತ್ತೆ ಕೇಳಿ'
     },
     'ta-IN': {
       wakePhrase: 'Paaru Kannu',
@@ -77,18 +95,24 @@
       contactHeading: 'உங்களை யார் கவனிக்கிறார்கள்?',
       voiceGreeting: 'பெரிய பொத்தானைத் தட்டி, அழைப்பு அல்லது செய்தியில் என்ன கேட்கிறார்கள் என்று சொல்லுங்கள்.',
       micIdle: 'பேசத் தட்டவும்',
-      micListening: 'கேட்கிறேன்...',
-      micSpeaking: 'பேசுகிறேன்...',
+      micListening: 'கேட்கிறேன்',
+      micSpeaking: 'பேசுகிறேன்',
       wakeReadyReply: 'இதோ கேட்கிறேன். அழைப்பில் அல்லது செய்தியில் என்ன கேட்டார்கள் என்று சொல்லுங்கள்.',
-      quickPlaceholder: 'அல்லது இங்கே தட்டச்சு செய்யவும்: பார்சல் ரத்து செய்ய ஓடிபி கேட்கிறார்கள்...',
+      wakeReadyPhonetic: 'Idho ketkiren. Azhaippil alladhu seidhiyil enna kettaargal endru sollungal.',
+      quickPlaceholder: 'அல்லது இங்கே தட்டச்சு செய்யவும்: பார்சல் ரத்து செய்ய ஓடிபி கேட்கிறார்கள்',
       quickSubmit: 'இப்போது சரிபார்',
       subtitleCaption: 'நீங்கள் பகிர்ந்தது',
       scannerHeading: 'என் திரை அல்லது செய்தியைப் படி',
       scannerHelper: 'திரையைப் பகிரவும் அல்லது கீழே உள்ள செய்தியைத் தொடவும்—நகலெடுக்கத் தேவையில்லை.',
       captureBtn: 'சரிபார்க்க திரையைக் காட்டு',
-      scenariosHeading: 'பொதுவான சூழ்நிலைகளைச் சோதிக்கவும் (7 நிகழ்வுகள்)',
+      scenariosHeading: 'பொதுவான சூழ்நிலைகளைச் சோதிக்கவும்',
       scenariosHelper: 'Hey Kiddo எப்படிப் பாதுகாக்கிறது என்பதைக் கேட்க எந்த அட்டையையும் தட்டவும்.',
-      sosAlertBanner: 'உங்கள் குடும்பப் பாதுகாவலருக்கு உடனடியாகத் தகவல் அனுப்பப்பட்டுள்ளது.'
+      sosAlertBanner: 'உங்கள் குடும்பப் பாதுகாவலருக்கு உடனடியாகத் தகவல் அனுப்பப்பட்டுள்ளது.',
+      linksFoundTitle: 'இந்தச் செய்தியில் உள்ள இணைப்புகள்:',
+      wakeListenerBtn: 'அழைக்கும் சொல்லைக் கேள்',
+      voiceRepliesOn: 'குரல் பதில்: இயக்கம்',
+      voiceRepliesMuted: 'குரல் பதில்: அமைதி',
+      replayAdviceBtn: 'ஆலோசனையை மீண்டும் கேள்'
     },
     'te-IN': {
       wakePhrase: 'Choodu Bangaram',
@@ -99,18 +123,24 @@
       contactHeading: 'మిమ్మల్ని ఎవరు చూసుకుంటారు?',
       voiceGreeting: 'పెద్ద బటన్ నొక్కి, ఫోన్ లేదా మెసేజ్‌లో ఏమి అడుగుతున్నారో చెప్పండి.',
       micIdle: 'మాట్లాడటానికి నొక్కండి',
-      micListening: 'వింటున్నాను...',
-      micSpeaking: 'చెబుతున్నాను...',
+      micListening: 'వింటున్నాను',
+      micSpeaking: 'చెబుతున్నాను',
       wakeReadyReply: 'నేను వింటున్నాను. కాల్‌లో లేదా మెసేజ్‌లో ఏమి అడుగుతున్నారో చెప్పండి.',
-      quickPlaceholder: 'లేదా ఇక్కడ టైప్ చేయండి: పార్శిల్ క్యాన్సిల్ చేయడానికి ఓటీపీ అడుగుతున్నారు...',
+      wakeReadyPhonetic: 'Nenu vintunnaanu. Call lo ledaa message lo emi aduguthunnaaro cheppandi.',
+      quickPlaceholder: 'లేదా ఇక్కడ టైప్ చేయండి: పార్శిల్ క్యాన్సిల్ చేయడానికి ఓటీపీ అడుగుతున్నారు',
       quickSubmit: 'ఇప్పుడే చెక్ చేయండి',
       subtitleCaption: 'మీరు చెప్పినది',
       scannerHeading: 'నా స్క्रीन లేదా మెసేజ్ చదవండి',
       scannerHelper: 'స్క्रीन చూపించండి లేదా కింది మెసేజ్‌ను నొక్కండి—కాపీ పేస్ట్ అవసరం లేదు.',
       captureBtn: 'చెక్ చేయడానికి స్క्रीन చూపించండి',
-      scenariosHeading: 'సాధారణ పరిస్థితులను పరీక్షించండి (7 ఉదాహరణలు)',
+      scenariosHeading: 'సాధారణ పరిస్థితులను పరీక్షించండి',
       scenariosHelper: 'Hey Kiddo ఎలా కాపాడుతుందో వినడానికి ఏ కార్డునైనా నొక్కండి.',
-      sosAlertBanner: 'మీ నమ్మకమైన కుటుంబ సభ్యులకు వెంటనే సమాచారం పంపబడింది.'
+      sosAlertBanner: 'మీ నమ్మకమైన కుటుంబ సభ్యులకు వెంటనే సమాచారం పంపబడింది.',
+      linksFoundTitle: 'ఈ మెసేజ్‌లో కనిపించిన లింకులు:',
+      wakeListenerBtn: 'పిలిచే మాట కోసం వినండి',
+      voiceRepliesOn: 'వాయిస్ సమాధానం: ఆన్',
+      voiceRepliesMuted: 'వాయిస్ సమాధానం: మ్యూట్',
+      replayAdviceBtn: 'సలహాను మళ్లీ వినండి'
     },
     'ml-IN': {
       wakePhrase: 'Kelkku Ponnu',
@@ -121,18 +151,24 @@
       contactHeading: 'നിങ്ങളെ ആരാണ് ശ്രദ്ധിക്കുന്നത്?',
       voiceGreeting: 'വലിയ ബട്ടൺ അമർത്തി ഫോണിലോ മെസ്സേജിലോ എന്താണ് ചോദിക്കുന്നതെന്ന് പറയൂ.',
       micIdle: 'സംസാരിക്കാൻ അമർത്തുക',
-      micListening: 'കേൾക്കുന്നു...',
-      micSpeaking: 'സംസാരിക്കുന്നു...',
+      micListening: 'കേൾക്കുന്നു',
+      micSpeaking: 'സംസാരിക്കുന്നു',
       wakeReadyReply: 'ഞാൻ കേൾക്കുന്നുണ്ട്. വിളിച്ചയാൾ എന്താണ് ചോദിച്ചതെന്ന് പറയൂ.',
-      quickPlaceholder: 'അല്ലെങ്കിൽ ഇവിടെ ടൈപ്പ് ചെയ്യൂ: പാഴ്സൽ ക്യാൻസൽ ചെയ്യാൻ ഒ.ടി.പി ചോദിക്കുന്നു...',
+      wakeReadyPhonetic: 'Njaan kelkkunnundu. Vilichayaal enthaanu chodhichathennu parayoo.',
+      quickPlaceholder: 'അല്ലെങ്കിൽ ഇവിടെ ടൈപ്പ് ചെയ്യൂ: പാഴ്സൽ ക്യാൻസൽ ചെയ്യാൻ ഒ.ടി.പി ചോദിക്കുന്നു',
       quickSubmit: 'ഇപ്പോൾ പരിശോധിക്കുക',
       subtitleCaption: 'നിങ്ങൾ പങ്കുവെച്ചത്',
       scannerHeading: 'എന്റെ സ്ക്രീനോ സന്ദേശമോ വായിക്കൂ',
       scannerHelper: 'സ്ക്രീൻ കാണിക്കൂ അല്ലെങ്കിൽ താഴെയുള്ള സന്ദേശത്തിൽ തൊടൂ—കോപ്പി പേസ്റ്റ് വേണ്ട.',
       captureBtn: 'പരിശോധിക്കാൻ സ്ക്രീൻ കാണിക്കുക',
-      scenariosHeading: 'സാധാരണ സാഹചര്യങ്ങൾ പരീക്ഷിക്കൂ (7 ഉദാഹരണങ്ങൾ)',
+      scenariosHeading: 'സാധാരണ സാഹചര്യങ്ങൾ പരീക്ഷിക്കൂ',
       scenariosHelper: 'Hey Kiddo എങ്ങനെ സഹായിക്കുന്നു എന്ന് കേൾക്കാൻ ഏതെങ്കിലും കാർഡിൽ തൊടൂ.',
-      sosAlertBanner: 'നിങ്ങളുടെ പ്രിയപ്പെട്ടവർക്ക് ഉടൻ തന്നെ അറിയിപ്പ് നൽകിയിട്ടുണ്ട്.'
+      sosAlertBanner: 'നിങ്ങളുടെ പ്രിയപ്പെട്ടവർക്ക് ഉടൻ തന്നെ അറിയിപ്പ് നൽകിയിട്ടുണ്ട്.',
+      linksFoundTitle: 'ഈ സന്ദേശത്തിൽ കണ്ട ലിങ്കുകൾ:',
+      wakeListenerBtn: 'വിളിക്കുന്ന വാക്ക് ശ്രദ്ധിക്കൂ',
+      voiceRepliesOn: 'ശബ്ദ മറുപടി: ഓൺ',
+      voiceRepliesMuted: 'ശബ്ദ മറുപടി: മ്യൂട്ട്',
+      replayAdviceBtn: 'നിർദ്ദേശം വീണ്ടും കേൾക്കൂ'
     }
   };
 
@@ -162,7 +198,14 @@
     wakeListenerEnabled: false,
     isListening: false,
     isSpeaking: false,
+    lastAudioUrl: null,
     lastSpokenText: '',
+    lastPhoneticSpeech: '',
+    lastEnglishFallback: '',
+    lastSpokenLang: 'en-IN',
+    lastAnalyzedRequest: null,
+    lastVerdictSosActive: false,
+    viewMode: window.innerWidth < 900 ? 'elder' : 'split',
     alerts: [],
     activeCallAlertId: null,
     callTimerId: null,
@@ -176,6 +219,10 @@
     offlineModeBadge: document.getElementById('offline-mode-badge'),
     installPwaBtn: document.getElementById('install-pwa-btn'),
     headerSubtitle: document.getElementById('header-subtitle'),
+    dualWorkspace: document.getElementById('dual-workspace'),
+    viewSwitcher: document.getElementById('view-switcher'),
+    guardianDeviceTitle: document.getElementById('guardian-device-title'),
+    protectedBySummary: document.getElementById('protected-by-summary'),
     wakeLabel: document.getElementById('wake-label'),
     wakePhraseValue: document.getElementById('wake-phrase-value'),
     langHeading: document.getElementById('lang-heading'),
@@ -268,13 +315,41 @@
     el.trustedNameInput.value = state.contactName;
     el.trustedPhoneInput.value = state.contactPhone;
 
+    const guardianName = state.contactName || 'Family Guardian';
     const personaButtons = el.personaSelector.querySelectorAll('.persona-pill');
     personaButtons.forEach((btn) => {
       btn.classList.toggle('is-active', btn.dataset.persona === state.contactRelation);
     });
 
+    if (el.protectedBySummary) {
+      el.protectedBySummary.replaceChildren(
+        document.createTextNode('Protected by: '),
+        Object.assign(document.createElement('strong'), { textContent: guardianName }),
+        document.createTextNode(` (${state.contactRelation})`)
+      );
+    }
+
+    if (el.guardianDeviceTitle) {
+      el.guardianDeviceTitle.textContent = `📲 Guardian's Phone — What ${guardianName} Sees`;
+    }
+
     el.sosContactSummary.textContent =
-      `Watching out as ${state.contactName || 'Family Guardian'} (${state.contactRelation}) at ${state.contactPhone || '+91 98765 43210'}`;
+      `Watching out as ${guardianName} (${state.contactRelation}) at ${state.contactPhone || '+91 98765 43210'}`;
+  }
+
+  function applyViewMode(mode) {
+    const validMode = mode === 'elder' || mode === 'guardian' ? mode : 'split';
+    state.viewMode = validMode;
+    if (el.dualWorkspace) {
+      el.dualWorkspace.dataset.view = validMode;
+    }
+    if (el.viewSwitcher) {
+      el.viewSwitcher.querySelectorAll('.view-switch-btn').forEach((btn) => {
+        const active = btn.dataset.view === validMode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
   }
 
   function applyLanguageUI(langCode) {
@@ -303,6 +378,9 @@
     el.captureScreenBtn.textContent = ui.captureBtn;
     el.scenariosHeading.textContent = ui.scenariosHeading;
     el.scenariosHelper.textContent = ui.scenariosHelper;
+    el.wakeListenerToggle.textContent = ui.wakeListenerBtn;
+    el.voiceMuteToggle.textContent = state.voiceMuted ? ui.voiceRepliesMuted : ui.voiceRepliesOn;
+    el.replayVoiceBtn.textContent = ui.replayAdviceBtn;
 
     if (state.wakeListenerEnabled) {
       stopWakeListener();
@@ -312,14 +390,63 @@
     savePreferences();
   }
 
-  // Speech Synthesis with Graceful Fallback to en-IN / hi-IN
+  // 3-Tier Audio Playback: Bundled Offline MP3 -> Live /api/tts -> Browser SpeechSynthesis
   let cachedVoices = [];
+  let activeAudioElement = null;
+  let activeAudioObjectUrl = null;
+  let activePlaybackToken = 0;
+
+  function setSpeakingVisual(speaking) {
+    const ui = LANGUAGE_UI[state.language] || LANGUAGE_UI['en-IN'];
+    state.isSpeaking = speaking;
+    el.micButton.classList.toggle('is-speaking', speaking);
+    if (speaking) {
+      el.audioWave.classList.add('is-active');
+      el.micButtonLabel.textContent = ui.micSpeaking;
+    } else if (!state.isListening) {
+      el.audioWave.classList.remove('is-active');
+      el.micButtonLabel.textContent = ui.micIdle;
+    }
+  }
+
+  function stopAllAudio() {
+    activePlaybackToken += 1;
+    if (activeAudioElement) {
+      try {
+        activeAudioElement.onended = null;
+        activeAudioElement.onerror = null;
+        activeAudioElement.pause();
+        activeAudioElement.currentTime = 0;
+        activeAudioElement.removeAttribute('src');
+      } catch (_err) {
+        // Ignore audio cleanup errors.
+      }
+      activeAudioElement = null;
+    }
+    if (activeAudioObjectUrl) {
+      URL.revokeObjectURL(activeAudioObjectUrl);
+      activeAudioObjectUrl = null;
+    }
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch (_err) {
+        // Ignore speech synthesis cancel errors.
+      }
+    }
+    setSpeakingVisual(false);
+  }
+
   function refreshVoices() {
     if (!('speechSynthesis' in window)) {
       cachedVoices = [];
-      return;
+      return cachedVoices;
     }
-    cachedVoices = window.speechSynthesis.getVoices() || [];
+    const latest = window.speechSynthesis.getVoices() || [];
+    if (latest.length > 0) {
+      cachedVoices = latest;
+    }
+    return cachedVoices;
   }
 
   if ('speechSynthesis' in window) {
@@ -327,62 +454,175 @@
     window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
   }
 
-  function pickBestVoice(langCode) {
-    if (!cachedVoices.length) return null;
-    const ui = LANGUAGE_UI[langCode] || LANGUAGE_UI['en-IN'];
-    const order = ui.ttsOrder || [langCode, 'en-IN', 'hi-IN'];
+  function findNativeVoice(langCode) {
+    const voices = refreshVoices();
+    if (!voices.length) return null;
 
-    for (const candidate of order) {
-      const exact = cachedVoices.find(
-        (v) => v.lang && v.lang.toLowerCase() === candidate.toLowerCase()
-      );
-      if (exact) return exact;
+    const target = String(langCode || 'en-IN').toLowerCase();
+    const prefix = target.slice(0, 2);
 
-      const prefix = candidate.slice(0, 2).toLowerCase();
-      const partial = cachedVoices.find(
-        (v) => v.lang && v.lang.toLowerCase().startsWith(prefix)
-      );
-      if (partial) return partial;
-    }
-    return cachedVoices[0] || null;
+    return (
+      voices.find((v) => v.lang && v.lang.toLowerCase() === target) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+      null
+    );
   }
 
-  function speakText(text, langCode) {
-    state.lastSpokenText = text;
-    el.replayVoiceBtn.disabled = !text;
+  function findEnglishFallbackVoice() {
+    const voices = refreshVoices();
+    if (!voices.length) return null;
 
-    if (state.voiceMuted || !text || !('speechSynthesis' in window)) {
+    return (
+      voices.find((v) => v.lang && v.lang.toLowerCase() === 'en-in') ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en-in')) ||
+      voices.find((v) => v.lang && v.lang.toLowerCase() === 'en-gb') ||
+      voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en')) ||
+      voices[0] ||
+      null
+    );
+  }
+
+  function playHtmlAudioUrl(srcUrl, token, objectUrlToRevoke = null) {
+    return new Promise((resolve, reject) => {
+      if (token !== activePlaybackToken) {
+        if (objectUrlToRevoke) URL.revokeObjectURL(objectUrlToRevoke);
+        reject(new Error('Playback cancelled'));
+        return;
+      }
+
+      const audio = new Audio(srcUrl);
+      activeAudioElement = audio;
+      activeAudioObjectUrl = objectUrlToRevoke;
+      let started = false;
+
+      const cleanup = () => {
+        if (activeAudioElement === audio) {
+          activeAudioElement = null;
+        }
+        if (objectUrlToRevoke && activeAudioObjectUrl === objectUrlToRevoke) {
+          URL.revokeObjectURL(objectUrlToRevoke);
+          activeAudioObjectUrl = null;
+        }
+      };
+
+      audio.onplay = () => {
+        if (token !== activePlaybackToken) return;
+        started = true;
+        setSpeakingVisual(true);
+      };
+
+      audio.onended = () => {
+        cleanup();
+        if (token === activePlaybackToken) {
+          setSpeakingVisual(false);
+        }
+        resolve();
+      };
+
+      audio.onerror = () => {
+        cleanup();
+        if (token === activePlaybackToken && started) {
+          setSpeakingVisual(false);
+        }
+        reject(new Error('Audio element playback failed'));
+      };
+
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch((err) => {
+          cleanup();
+          reject(err);
+        });
+      }
+    });
+  }
+
+  async function tryLiveNeuralTts(text, langCode, token) {
+    if (!text || token !== activePlaybackToken) {
+      throw new Error('Missing text or cancelled');
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6500);
+
+    try {
+      const response = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, lang: langCode }),
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        throw new Error(`TTS endpoint returned ${response.status}`);
+      }
+
+      const blob = await response.blob();
+      if (!blob || blob.size < 200 || token !== activePlaybackToken) {
+        throw new Error('Invalid TTS audio blob');
+      }
+
+      const objectUrl = URL.createObjectURL(blob);
+      await playHtmlAudioUrl(objectUrl, token, objectUrl);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  function speakWithSpeechSynthesis(text, langCode, phoneticSpeech, englishFallback, token) {
+    if (token !== activePlaybackToken || !('speechSynthesis' in window)) {
+      return;
+    }
+
+    const targetLang = langCode || state.language || 'en-IN';
+    const isEnglish = targetLang.toLowerCase().startsWith('en');
+    const nativeVoice = findNativeVoice(targetLang);
+
+    let speechPayload = '';
+    let chosenVoice = null;
+    let utteranceLang = targetLang;
+    let speechRate = 0.94;
+
+    if (nativeVoice) {
+      chosenVoice = nativeVoice;
+      utteranceLang = targetLang;
+      speechPayload = text;
+      speechRate = isEnglish ? 0.94 : 0.93;
+    } else if (isEnglish) {
+      chosenVoice = findEnglishFallbackVoice();
+      utteranceLang = chosenVoice?.lang || 'en-IN';
+      speechPayload = text || phoneticSpeech || englishFallback;
+      speechRate = 0.94;
+    } else {
+      chosenVoice = findEnglishFallbackVoice();
+      utteranceLang = chosenVoice?.lang || 'en-IN';
+      speechPayload = phoneticSpeech || englishFallback;
+      speechRate = 0.92;
+    }
+
+    if (!speechPayload) {
       return;
     }
 
     try {
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      const chosenVoice = pickBestVoice(langCode);
+      const utterance = new SpeechSynthesisUtterance(speechPayload);
       if (chosenVoice) {
         utterance.voice = chosenVoice;
-        utterance.lang = chosenVoice.lang;
-      } else {
-        utterance.lang = 'en-IN';
       }
-      utterance.rate = 0.94;
+      utterance.lang = utteranceLang;
+      utterance.rate = speechRate;
       utterance.pitch = 1.0;
 
-      const ui = LANGUAGE_UI[state.language] || LANGUAGE_UI['en-IN'];
-
       utterance.onstart = () => {
-        state.isSpeaking = true;
-        el.micButton.classList.add('is-speaking');
-        el.audioWave.classList.add('is-active');
-        el.micButtonLabel.textContent = ui.micSpeaking;
+        if (token === activePlaybackToken) {
+          setSpeakingVisual(true);
+        }
       };
 
       const finishSpeaking = () => {
-        state.isSpeaking = false;
-        el.micButton.classList.remove('is-speaking');
-        if (!state.isListening) {
-          el.audioWave.classList.remove('is-active');
-          el.micButtonLabel.textContent = ui.micIdle;
+        if (token === activePlaybackToken) {
+          setSpeakingVisual(false);
         }
       };
 
@@ -392,6 +632,49 @@
     } catch (_err) {
       // Subtitles are always shown on screen even if OS speech playback fails.
     }
+  }
+
+  async function speakText(
+    text,
+    langCode,
+    phoneticSpeech = '',
+    englishFallback = '',
+    audioUrl = null
+  ) {
+    state.lastAudioUrl = audioUrl || null;
+    state.lastSpokenText = text || '';
+    state.lastPhoneticSpeech = phoneticSpeech || '';
+    state.lastEnglishFallback = englishFallback || '';
+    state.lastSpokenLang = langCode || state.language || 'en-IN';
+    el.replayVoiceBtn.disabled = !(audioUrl || text || phoneticSpeech || englishFallback);
+
+    stopAllAudio();
+    if (state.voiceMuted) {
+      return;
+    }
+
+    const token = activePlaybackToken;
+
+    // Tier 1: Pre-generated offline neural MP3
+    if (audioUrl) {
+      try {
+        await playHtmlAudioUrl(audioUrl, token);
+        return;
+      } catch (_err) {
+        if (token !== activePlaybackToken) return;
+      }
+    }
+
+    // Tier 2: Live /api/tts neural MP3 for custom or unbundled replies
+    try {
+      await tryLiveNeuralTts(text, langCode, token);
+      return;
+    } catch (_err) {
+      if (token !== activePlaybackToken) return;
+    }
+
+    // Tier 3: Browser SpeechSynthesis with phonetic fallback
+    speakWithSpeechSynthesis(text, langCode, phoneticSpeech, englishFallback, token);
   }
 
   // Speech Recognition (Direct Tap + Optional Wake Phrase Listener)
@@ -534,7 +817,12 @@
         if (remainder.length > 6) {
           runSafetyCheck({ text: latest.trim(), source: 'wake-voice' });
         } else {
-          speakText(ui.wakeReadyReply, state.language);
+          speakText(
+            ui.wakeReadyReply,
+            state.language,
+            ui.wakeReadyPhonetic,
+            LANGUAGE_UI['en-IN'].wakeReadyReply
+          );
           startDirectVoiceCapture();
         }
       }
@@ -588,7 +876,7 @@
     if (Array.isArray(analysis.detectedLinks) && analysis.detectedLinks.length > 0) {
       el.verdictLinks.hidden = false;
       const title = document.createElement('strong');
-      title.textContent = 'Links found in this message:';
+      title.textContent = ui.linksFoundTitle || 'Links found in this message:';
       el.verdictLinks.appendChild(title);
 
       analysis.detectedLinks.forEach((link) => {
@@ -619,13 +907,32 @@
     }
   }
 
-  async function runSafetyCheck({ text, scenarioId = null, source = 'voice' }) {
+  let analyzeRequestSeq = 0;
+
+  async function runSafetyCheck({
+    text,
+    scenarioId = null,
+    cardId = null,
+    source = 'voice',
+    skipSos = false
+  }) {
     const cleanText = String(text || '').trim();
     if (!cleanText && !scenarioId) return;
+
+    if (!skipSos) {
+      state.lastAnalyzedRequest = {
+        text: cleanText,
+        scenarioId,
+        cardId,
+        source
+      };
+    }
 
     if (cleanText) {
       el.liveTranscript.textContent = cleanText;
     }
+
+    const requestSeq = ++analyzeRequestSeq;
 
     try {
       const response = await fetch('/api/analyze', {
@@ -634,8 +941,11 @@
         body: JSON.stringify({
           text: cleanText,
           scenarioId,
+          cardId,
           language: state.language,
+          lang: state.language,
           source,
+          skipSos,
           contactName: state.contactName,
           contactRelation: state.contactRelation,
           contactPhone: state.contactPhone
@@ -643,19 +953,33 @@
       });
 
       const data = await response.json();
+      if (requestSeq !== analyzeRequestSeq) return;
+
       if (!response.ok || !data.ok) {
         el.voiceSupportNote.textContent =
           data.message || 'Please try again—Hey Kiddo could not finish that check.';
         return;
       }
 
-      renderAnalysisVerdict(data.analysis, data.sosTriggered);
-      speakText(data.analysis.spokenResponse, data.analysis.language);
+      if (!skipSos) {
+        state.lastVerdictSosActive = Boolean(data.sosTriggered);
+      }
+      const showSosNotice = skipSos ? state.lastVerdictSosActive : Boolean(data.sosTriggered);
 
-      if (data.sosTriggered) {
+      renderAnalysisVerdict(data.analysis, showSosNotice);
+      speakText(
+        data.analysis.spokenResponse,
+        data.analysis.language,
+        data.analysis.phoneticSpeech || data.phoneticSpeech || '',
+        data.analysis.englishFallbackSpeech || '',
+        data.analysis.audioUrl || null
+      );
+
+      if (data.sosTriggered && !skipSos) {
         fetchAlerts();
       }
     } catch (_err) {
+      if (requestSeq !== analyzeRequestSeq) return;
       el.voiceSupportNote.textContent =
         'Unable to reach the local shield right now. Please make sure the app server is running.';
     }
@@ -702,7 +1026,7 @@
       state.screenStream = null;
       el.screenPreviewPanel.hidden = false;
       el.liveTranscript.textContent =
-        'Screen captured! Tap what you see below, or tell me aloud what the message says.';
+        'Screen captured. Tap what you see below or tell me aloud what the message says.';
     } catch (_err) {
       el.voiceSupportNote.textContent =
         'Screen sharing was cancelled. You can tap any message card below instead.';
@@ -876,7 +1200,7 @@
 
     if (alert && alert.scamCategory) {
       el.callScriptBody.textContent =
-        `"I saw the Hey Kiddo warning about ${alert.scamCategory}. You did the right thing checking! Please hang up on that caller now—everything is safe."`;
+        `"I saw the Hey Kiddo warning about ${alert.scamCategory}. You did the right thing checking. Please hang up on that caller now—everything is safe."`;
     }
 
     el.callOverlay.hidden = false;
@@ -926,7 +1250,7 @@
     };
 
     source.onerror = () => {
-      el.sosConnectionBadge.querySelector('span:last-child').textContent = 'Reconnecting Shield Link...';
+      el.sosConnectionBadge.querySelector('span:last-child').textContent = 'Reconnecting Shield Link';
     };
   }
 
@@ -944,10 +1268,27 @@
   }
 
   // Event Listeners
+  if (el.viewSwitcher) {
+    el.viewSwitcher.addEventListener('click', (event) => {
+      const btn = event.target.closest('.view-switch-btn');
+      if (!btn) return;
+      applyViewMode(btn.dataset.view);
+    });
+  }
+
   el.languagePills.addEventListener('click', (event) => {
     const btn = event.target.closest('.lang-pill');
     if (!btn) return;
-    applyLanguageUI(btn.dataset.lang);
+    const newLang = btn.dataset.lang;
+    stopAllAudio();
+    applyLanguageUI(newLang);
+
+    if (!el.verdictCard.hidden && state.lastAnalyzedRequest) {
+      runSafetyCheck({
+        ...state.lastAnalyzedRequest,
+        skipSos: true
+      });
+    }
   });
 
   el.personaSelector.addEventListener('click', (event) => {
@@ -962,19 +1303,18 @@
     const isHidden = el.contactDrawer.hidden;
     el.contactDrawer.hidden = !isHidden;
     el.editContactToggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    el.editContactToggle.textContent = isHidden ? 'Done' : 'Change';
   });
 
   el.trustedNameInput.addEventListener('input', () => {
     state.contactName = el.trustedNameInput.value.trim() || 'Family Guardian';
-    el.sosContactSummary.textContent =
-      `Watching out as ${state.contactName} (${state.contactRelation}) at ${state.contactPhone}`;
+    updateContactDisplay();
     savePreferences();
   });
 
   el.trustedPhoneInput.addEventListener('input', () => {
     state.contactPhone = el.trustedPhoneInput.value.trim() || '+91 98765 43210';
-    el.sosContactSummary.textContent =
-      `Watching out as ${state.contactName} (${state.contactRelation}) at ${state.contactPhone}`;
+    updateContactDisplay();
     savePreferences();
   });
 
@@ -990,17 +1330,29 @@
   });
 
   el.voiceMuteToggle.addEventListener('click', () => {
+    const ui = LANGUAGE_UI[state.language] || LANGUAGE_UI['en-IN'];
     state.voiceMuted = !state.voiceMuted;
     el.voiceMuteToggle.setAttribute('aria-pressed', state.voiceMuted ? 'true' : 'false');
-    el.voiceMuteToggle.textContent = state.voiceMuted ? 'Voice replies: Muted' : 'Voice replies: On';
-    if (state.voiceMuted && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
+    el.voiceMuteToggle.textContent = state.voiceMuted ? ui.voiceRepliesMuted : ui.voiceRepliesOn;
+    if (state.voiceMuted) {
+      stopAllAudio();
     }
   });
 
   el.replayVoiceBtn.addEventListener('click', () => {
-    if (state.lastSpokenText) {
-      speakText(state.lastSpokenText, state.language);
+    if (
+      state.lastAudioUrl ||
+      state.lastSpokenText ||
+      state.lastPhoneticSpeech ||
+      state.lastEnglishFallback
+    ) {
+      speakText(
+        state.lastSpokenText,
+        state.lastSpokenLang || state.language,
+        state.lastPhoneticSpeech,
+        state.lastEnglishFallback,
+        state.lastAudioUrl
+      );
     }
   });
 
@@ -1028,8 +1380,11 @@
   el.messageCardsGrid.addEventListener('click', (event) => {
     const card = event.target.closest('.sms-card');
     if (!card) return;
+    const cards = Array.from(el.messageCardsGrid.querySelectorAll('.sms-card'));
+    const cardIndex = cards.indexOf(card);
     runSafetyCheck({
       text: card.dataset.cardText,
+      cardId: card.dataset.cardId || (cardIndex >= 0 ? `sms_${cardIndex + 1}` : null),
       source: 'message-card'
     });
   });
@@ -1077,6 +1432,7 @@
 
   // Boot sequence
   loadPreferences();
+  applyViewMode(state.viewMode);
   updateContactDisplay();
   applyLanguageUI(state.language);
   checkBackendHealth();

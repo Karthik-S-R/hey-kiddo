@@ -1,5 +1,8 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
+
 /**
  * Hey Kiddo — Local 6-Language Indian Scam Intelligence Engine
  *
@@ -7,6 +10,15 @@
  * Supports English (en-IN), Hindi (hi-IN), Kannada (kn-IN), Tamil (ta-IN),
  * Telugu (te-IN), and Malayalam (ml-IN), including natural code-switching.
  */
+
+const NEURAL_VOICES = {
+  'en-IN': 'en-IN-NeerjaNeural',
+  'hi-IN': 'hi-IN-SwaraNeural',
+  'kn-IN': 'kn-IN-SapnaNeural',
+  'ta-IN': 'ta-IN-PallaviNeural',
+  'te-IN': 'te-IN-ShrutiNeural',
+  'ml-IN': 'ml-IN-SobhanaNeural'
+};
 
 const SUPPORTED_LANGUAGES = {
   'en-IN': {
@@ -115,6 +127,7 @@ const RISK_META = {
 const SCENARIO_PROFILES = {
   digital_arrest: {
     id: 'digital_arrest',
+    audioId: 'digital_arrest',
     risk: 'CRITICAL',
     category: {
       'en-IN': 'Fake Police / "Digital Arrest" Video Call',
@@ -131,6 +144,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'பயப்படாதீர்கள், நீங்கள் முழுமையாகப் பாதுகாப்பாக இருக்கிறீர்கள். உண்மையான போலீஸ், சிபிஐ அல்லது நீதிமன்றம் எப்போதும் வீடியோ காலில் கைது செய்யாது, பணமும் கேட்காது. இது போலி டிஜிட்டல் அரெஸ்ட் மோசடி. உடனே அழைப்பைத் துண்டியுங்கள், உங்கள் குடும்பத்தினருக்குத் தகவல் அனுப்பிவிட்டேன்.',
       'te-IN': 'అస్సలు భయపడకండి, మీరు పూర్తిగా సురక్షితంగా ఉన్నారు. నిజమైన పోలీసులు, సీబీఐ లేదా కోర్టు ఎప్పుడూ వీడియో కాల్‌లో అరెస్ట్ చేయరు, డబ్బు అడగరు. ఇది నకిలీ డిజిటల్ అరెస్ట్ మోసం. వెంటనే కాల్ కట్ చేయండి, మీ కుటుంబ సభ్యులకు వెంటనే సమాచారం పంపాను.',
       'ml-IN': 'ഒട്ടും പേടിക്കണ്ട, നിങ്ങൾ പൂർണ്ണമായും സുരക്ഷിതനാണ്. യഥാർത്ഥ പോലീസോ സി.ബി.ഐയോ കോടതികളോ ഒരിക്കലും വീഡിയോ കോളിലൂടെ അറസ്റ്റ് ചെയ്യുകയോ പണം ആവശ്യപ്പെടുകയോ ചെയ്യില്ല. ഇതൊരു വ്യാജ ഡിജിറ്റൽ അറസ്റ്റ് തട്ടിപ്പാണ്. ഉടൻ ഫോൺ കട്ട് ചെയ്യൂ, വീട്ടുകാർക്ക് സന്ദേശം അയച്ചിട്ടുണ്ട്.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Take a deep breath, you are completely safe. Real Indian police, CBI, or courts never arrest anyone on a video call and never ask you to stay on camera or send money for verification. This is a fake Digital Arrest call. Put the phone down right now; I am calling your family guardian to check in with you.',
+      'hi-IN': 'Bilkul ghabraaiye mat, aap poori tarah surakshit hain. Asli police, CBI, ya court kabhi video call par kisi ko giraftaar nahi karte, aur na hi paise maangte hain. Yeh nakli Digital Arrest ka jhaansa hai. Abhi phone kaat deejiye, maine aapke apnon ko turant soochana bhej di hai.',
+      'kn-IN': 'Bhayapadabedi, neevu sampoorna surakshitavaagiddeeri. Nijavaada poleesaru, CBI, athava nyaayaalaya endigoo video kareyalli bandhisuvudilla mattu hana keluvudilla. Idu nakali Digital Arrest mosa. Eegale kare cut maadi, nimma maneyavarige takshana maahiti kaluhisiddene.',
+      'ta-IN': 'Bayappadaadheergal, neengal muzhumaiyaaga paadhugaappaaga irukkireergal. Unmaiyaana police, CBI, alladhu needhimandram eppodhum video callil kaidhu seyyaadhu, panamum ketkaadhu. Idhu poli Digital Arrest mosadi. Udane azhaippai thundiyungal, ungal kudumbaththinarukku thagaval anuppivitten.',
+      'te-IN': 'Assalu bhayapadakandi, meeru poortigaa surakshitangaa unnaaru. Nijamaina poleesulu, CBI, ledaa court eppudoo video call lo arrest cheyaru, dabbu adagaru. Idi nakilee Digital Arrest mosam. Ventane call cut cheyandi, mee kutumba sabhyulaku ventane samaachaaram pampaanu.',
+      'ml-IN': 'Ottum pedikkanda, ningal poornamaayum surakshitanaan. Yathaartha poleeso, CBI yo, kodathikalo orikkalum video call iloode arrest cheyyukayo panam aavashyappedukayo cheyyilla. Idhoru vyaaja Digital Arrest thattippaanu. Udan phone cut cheyyoo, veettukaarkku sandesham ayachittundu.'
     },
     steps: {
       'en-IN': [
@@ -168,6 +189,7 @@ const SCENARIO_PROFILES = {
 
   fake_delivery_otp: {
     id: 'fake_delivery_otp',
+    audioId: 'delivery_otp',
     risk: 'HIGH',
     category: {
       'en-IN': 'Fake Doorstep Delivery Cancellation OTP',
@@ -184,6 +206,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'தயவுசெய்து அந்த 6 இலக்க எண்ணைச் சொல்லாதீர்கள்! நீங்கள் எந்தப் பொருளும் ஆர்டர் செய்யவில்லை என்றால், அதை ரத்து செய்ய எந்த ஓடிபியும் தேவையில்லை. எந்தக் குறியீட்டையும் பகிராமல் கதவைப் பாதுகாப்பாக மூடிவிடுங்கள்.',
       'te-IN': 'దయచేసి ఆ 6 అంకెల కోడ్ అస్సలు చెప్పకండి! మీరు ఏమీ ఆర్డర్ చేయకపోతే, పార్శిల్ క్యాన్సిల్ చేయడానికి ఎలాంటి ఓటీపీ అవసరం ఉండదు. సున్నితంగా వద్దని చెప్పి తలుపు వేయండి, ఏ నంబరూ ఇవ్వకండి.',
       'ml-IN': 'ദയവായി ആ 6 അക്ക കോഡ് പറയരുത്! നിങ്ങൾ ഒന്നും ഓർഡർ ചെയ്തിട്ടില്ലെങ്കിൽ അത് ക്യാൻസൽ ചെയ്യാൻ ഒരു ഒ.ടി.പിയും ആവശ്യമില്ല. നമ്പർ പങ്കുവെക്കാതെ സുരക്ഷിതമായി വാതിൽ അടയ്ക്കൂ.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Please do not read out that six digit code. A real delivery rider never needs a bank or phone-forwarding code to cancel a parcel. If you did not order anything, simply close the door politely and do not share any numbers from your SMS.',
+      'hi-IN': 'Kripaya woh chheh ankon ka code bilkul mat bataaiye. Agar aapne koi saamaan nahi mangaaya hai, toh delivery cancel karne ke liye kisi OTP ki zaroorat nahi hoti. Yeh aapke khaate mein ghusne ki chaal hai. Bas darwaaza band kar dein aur koi number saajha na karein.',
+      'kn-IN': 'Dayavittu aa aaru ankiya code annu helabedi. Neevu yaavude parcel order maadadiddare, adannu raddu maadalu yaavude bank OTP agatyavilla. Mruduvaagi beda endu heli baagilu mucchi, yaava number kooda kodabedi.',
+      'ta-IN': 'Thayavu seidhu andha aaru ilakka ennai sollaadheergal. Neengal endha porulum order seiyavillai endraal, adhai raththu seiya endha OTP yum thevaiyillai. Endha kuriyittaiyum pagiraamal kadhavai paadhugaappaaga moodividungal.',
+      'te-IN': 'Dayachesi aa aaru ankela code assalu cheppakandi. Meeru emi order cheyakapothe, parcel cancel cheyadaaniki elaanti OTP avasaram undadu. Sunnitangaa vaddani cheppi thalupu veyandi, ye numberoo ivvakandi.',
+      'ml-IN': 'Dayavaayi aa aaru akka code parayaruthu. Ningal onnum order cheythittillengil athu cancel cheyyaan oru OTP yum aavashyamilla. Number panguvekkaathe surakshitamaayi vaathil adaykkoo.'
     },
     steps: {
       'en-IN': [
@@ -221,6 +251,7 @@ const SCENARIO_PROFILES = {
 
   bank_kyc_freeze: {
     id: 'bank_kyc_freeze',
+    audioId: 'bank_kyc',
     risk: 'HIGH',
     category: {
       'en-IN': 'Fake Bank KYC / Pension Account Freeze Call',
@@ -237,6 +268,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'கவலைப்படாதீர்கள்—உங்கள் வங்கிக் கணக்கோ ஓய்வூதியமோ இன்று முடக்கப்படவில்லை. உண்மையான வங்கி எப்போதும் தொலைபேசி அழைப்பு அல்லது லிங்க் வழியாக கேஒய்சி, ஏடிஎம் பின் அல்லது ஓடிபி கேட்காது. உடனே அழைப்பைத் துண்டியுங்கள்.',
       'te-IN': 'కంగారు పడకండి—మీ బ్యాంక్ ఖాతా లేదా పెన్షన్ ఈరోజు ఆగిపోవడం లేదు. నిజమైన బ్యాంక్ ఎప్పుడూ ఫోన్ కాల్ లేదా లింక్ ద్వారా కేవైసీ, ఏటీఎం పిన్ లేదా ఓటీపీ అడగదు. వెంటనే కాల్ కట్ చేయండి, అవసరమైతే నేరుగా బ్యాంక్‌కు వెళ్దాం.',
       'ml-IN': 'പേടിക്കേണ്ട—നിങ്ങളുടെ ബാങ്ക് അക്കൗണ്ടോ പെൻഷനോ ഇന്ന് ബ്ലോക്ക് ആകില്ല. യഥാർത്ഥ ബാങ്കുകൾ ഒരിക്കലും ഫോൺ വിളിച്ചോ ലിങ്ക് വഴിയോ ഒ.ടി.പിയോ എ.ടി.എം പിൻ നമ്പറോ ചോദിക്കില്ല. ഫോൺ കട്ട് ചെയ്യൂ, ആവശ്യമെങ്കിൽ ബാങ്കിൽ നേരിട്ട് പോകാം.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Do not worry, your pension and bank account are not being frozen today. Real banks never ask for your OTP, ATM PIN, or KYC updates over a sudden phone call or text link. Hang up safely; we can always walk into your bank branch together if anything is ever needed.',
+      'hi-IN': 'Chinta mat keejiye, aapka bank khaata ya pension aaj band nahi ho rahi hai. Koi bhi asli bank phone call ya message ke link se KYC, ATM PIN, ya OTP nahi maangta. Abhi phone rakh deejiye, zaroorat ho toh hum khud bank jaakar pata karenge.',
+      'kn-IN': 'Chinte maadabedi, nimma bank khaate athava pension indu band aaguvudilla. Nijavaada bank endigoo phone kare athava link moolaka KYC, ATM PIN, athava OTP keluvudilla. Eegale kare cut maadi, bekaadare neravaagi bank shaakhege hogona.',
+      'ta-IN': 'Kavalappadaadheergal, ungal vangi kanakko oivoodhiyamo indru mudakkappadavillai. Unmaiyaana vangi eppodhum tholaipesi azhaippu alladhu link vazhiyaaga KYC, ATM PIN, alladhu OTP ketkaadhu. Udane azhaippai thundiyungal.',
+      'te-IN': 'Kangaaru padakandi, mee bank khaathaa ledaa pension eeroju aagipovadam ledu. Nijamaina bank eppudoo phone call ledaa link dwaara KYC, ATM PIN, ledaa OTP adagadu. Ventane call cut cheyandi, avasaramaithe nerugaa bank ku veldaam.',
+      'ml-IN': 'Pedikkenda, ningalude bank account o pension o innu block aakilla. Yathaartha bankukal orikkalum phone vilicho link vazhiyo OTP yo ATM PIN number o chodikkilla. Phone cut cheyyoo, aavashyamengil bankil nerittu pokaam.'
     },
     steps: {
       'en-IN': [
@@ -274,6 +313,7 @@ const SCENARIO_PROFILES = {
 
   utility_screenshare: {
     id: 'utility_screenshare',
+    audioId: 'electricity_anydesk',
     risk: 'HIGH',
     category: {
       'en-IN': 'Electricity / Gas Cut + Screen-Share App Trap',
@@ -290,6 +330,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'உடனே நிறுத்துங்கள்—உங்கள் வீட்டு மின்சாரமோ எரிவாயுவோ இன்று இரவு துண்டிக்கப்படாது! தெரியாதவர்கள் சொல்லும் AnyDesk, QuickSupport போன்ற எந்த செயலியையும் பதிவிறக்கம் செய்யாதீர்கள். அது உங்கள் திரையை அவர்கள் பார்க்க வழிவிடும். உடனே அழைப்பைத் துண்டியுங்கள்.',
       'te-IN': 'వెంటనే ఆగండి—ఈ రాత్రి మీ కరెంట్ లేదా గ్యాస్ అస్సలు కట్ కాదు! అపరిచితులు చెప్పే AnyDesk, QuickSupport లాంటి ఏ యాప్‌నూ ఫోన్‌లో వేసుకోకండి. దానివల్ల వారు మీ ఫోన్ స్క్రీన్ అంతా చూడగలరు. వెంటనే కాల్ కట్ చేయండి.',
       'ml-IN': 'അവിടെ നിൽക്കൂ—ഇന്ന് രാത്രി നിങ്ങളുടെ കറന്റോ ഗ്യാസോ കട്ട് ആവില്ല! അപരിചിതർ പറയുന്ന AnyDesk, QuickSupport തുടങ്ങിയ ഒരു ആപ്പും ഫോണിൽ ഡൗൺലോഡ് ചെയ്യരുത്. അത് വഴി അവർക്ക് നിങ്ങളുടെ ഫോൺ സ്ക്രീൻ കാണാൻ കഴിയും. ഉടൻ കോൾ കട്ട് ചെയ്യൂ.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Stop right there, your electricity or gas will not be cut off tonight. Never install AnyDesk, QuickSupport, TeamViewer, or any app a stranger asks you to download on the phone. That lets them see your screen and steal from your bank. Hang up now; I have notified your family.',
+      'hi-IN': 'Ruk jaaiye, aapki bijli ya gas aaj raat bilkul nahi katne waali hai. Kisi anjaan vyakti ke kehne par phone mein AnyDesk, QuickSupport, ya koi bhi app download mat keejiye. Isse woh aapka poora phone dekh sakte hain. Abhi call kaatein, aapke apnon ko khabar bhej di gayi hai.',
+      'kn-IN': 'Takshana nilli, nimma maneya current athava gas indu raatri cut aaguvudilla. Aparichitaru heluva AnyDesk, QuickSupport, athava yaavude app download maadabedi. Adu nimma phone paradeyannu avarige torisuttade. Eegale kare cut maadi.',
+      'ta-IN': 'Udane niruththungal, ungal veettu minsaaramo erivaayuvo indru iravu thundikkappadaadhu. Theriyaadhavargal sollum AnyDesk, QuickSupport pondra endha seyalaiyum padhiviraakkam seiyaadheergal. Adhu ungal thiraiyai avargal paarkka vazhividum. Udane azhaippai thundiyungal.',
+      'te-IN': 'Ventane aagandi, ee raatri mee current ledaa gas assalu cut kaadu. Aparichithulu cheppe AnyDesk, QuickSupport laanti ye app noo phone lo vesukokandi. Daanivalla vaaru mee phone screen anthaa choodagalaru. Ventane call cut cheyandi.',
+      'ml-IN': 'Avide nilkkoo, innu raathri ningalude current o gas o cut aavilla. Aparichithar parayunna AnyDesk, QuickSupport thudangiya oru appum phonil download cheyyaruthu. Athu vazhi avarkku ningalude phone screen kaanaan kazhiyum. Udan call cut cheyyoo.'
     },
     steps: {
       'en-IN': [
@@ -327,6 +375,7 @@ const SCENARIO_PROFILES = {
 
   upi_qr_pin: {
     id: 'upi_qr_pin',
+    audioId: 'upi_qr',
     risk: 'HIGH',
     category: {
       'en-IN': 'Wrong UPI Transfer / "Scan QR & Enter PIN" Trap',
@@ -343,6 +392,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'ஒரு நிமிடம் நில்லுங்கள்! பணம் பெறுவதற்கு எப்போதும் யுபிஐ பின் போடவோ க்யூஆர் கோடு ஸ்கேன் செய்யவோ தேவையில்லை. பின் நம்பர் போட்டால் உங்கள் கணக்கில் இருந்து பணம் வெளியே போகும். எதையும் ஸ்கேன் செய்யாதீர்கள்.',
       'te-IN': 'ఆగండి! ఒక ముఖ్యమైన నియమం గుర్తుంచుకోండి—డబ్బు రావడానికి ఎప్పుడూ యూపీఐ పిన్ కొట్టాల్సిన అవసరం లేదు, క్యూఆర్ కోడ్ స్కాన్ చేయాల్సిన అవసరం లేదు. పిన్ కొడితే మీ ఖాతా నుంచే డబ్బు పోతుంది. ఏమీ స్కాన్ చేయకండి.',
       'ml-IN': 'ഒന്ന് നിൽക്കൂ! ഒരു പ്രധാന കാര്യം ഓർക്കൂ—പണം കിട്ടാൻ ഒരിക്കലും യു.പി.ഐ പിൻ അടിക്കേണ്ടതില്ല, ക്യു.ആർ കോഡ് സ്കാൻ ചെയ്യേണ്ടതുമില്ല. പിൻ അടിച്ചാൽ പണം നിങ്ങളുടെ അക്കൗണ്ടിൽ നിന്ന് പോവുകയാണ് ചെയ്യുക. ഒന്നും സ്കാൻ ചെയ്യരുത്.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Hold on. Remember one golden rule: you never enter your UPI PIN or scan a QR code to receive money. Entering your PIN always sends money out of your account. Even if someone says they sent money by mistake, do not scan anything or enter your PIN.',
+      'hi-IN': 'Ruk jaaiye. Ek baat hamesha yaad rakhein, paise paane ke liye kabhi bhi UPI PIN nahi daalna padta, aur na hi koi QR code scan karna hota hai. PIN daalne se paise aapke khaate se kat-te hain, aate nahi. Kuch bhi scan na karein aur PIN na daalein.',
+      'kn-IN': 'Swalpa nilli. Ondu mukhya niyama nenapidi, hana padeyalu endigoo UPI PIN haakabekaagilla athava QR code scan maadabekaagilla. PIN haakidare nimma khaateyinda hana kaditavaaguttade. Dayavittu enannoo scan maadabedi.',
+      'ta-IN': 'Oru nimidam nillungal. Panam peruvadhatku eppodhum UPI PIN podavo QR code scan seiyavo thevaiyillai. PIN number pottaal ungal kanakkil irundhu panam veliye pogum. Edhaiyum scan seiyaadheergal.',
+      'te-IN': 'Aagandi. Oka mukhyamaina niyamam gurthunchukondi, dabbu raavadaaniki eppudoo UPI PIN kottaalsina avasaram ledu, QR code scan cheyaalsina avasaram ledu. PIN kodithe mee khaathaa nunche dabbu pothundi. Emee scan cheyakandi.',
+      'ml-IN': 'Onnu nilkkoo. Oru pradhaana kaaryam orkkoo, panam kittaan orikkalum UPI PIN adikkendathilla, QR code scan cheyyendathumilla. PIN adichhaal panam ningalude account il ninnu povukayaan cheyyuka. Onnum scan cheyyaruthu.'
     },
     steps: {
       'en-IN': [
@@ -380,6 +437,7 @@ const SCENARIO_PROFILES = {
 
   relative_voice_clone: {
     id: 'relative_voice_clone',
+    audioId: 'ai_relative',
     risk: 'HIGH',
     category: {
       'en-IN': 'Fake Relative / AI Voice Hospital Emergency',
@@ -396,6 +454,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'குடும்பத்தினர் ஆபத்தில் இருப்பதாகக் கேட்டால் பதற்றமாகத்தான் இருக்கும், ஆனால் பத்து வினாடிகள் அமைதியாக இருங்கள். இப்போது மோசடிக்காரர்கள் கணினி மூலம் அச்சு அசலாகப் பழகிய குரலைப் போலப் பேசி மருத்துவமனைச் செலவு எனப் பணம் கேட்கிறார்கள். இப்போது பணம் அனுப்பாதீர்கள்; நாம் அவர்களின் உண்மையான எண்ணுக்கு நேரடியாக அழைத்துப் பேசுவோம்.',
       'te-IN': 'కుటుంబ సభ్యులకు ఆపద వచ్చిందంటే ఆందోళన కలగడం సహజం, కానీ పది సెకన్లు ఆగండి. ఈరోజుల్లో మోసగాళ్లు కంప్యూటర్‌తో అచ్చం మీ వారి గొంతులాగే మాట్లాడి ఆసుపత్రి ఖర్చులని డబ్బు అడుగుతున్నారు. ఇప్పుడే డబ్బు పంపకండి—వారి అసలు సేవ్ చేసిన నంబర్‌కు నేరుగా ఫోన్ చేసి నిర్ధారించుకుందాం.',
       'ml-IN': 'കുടുംബത്തിലെ ആർക്കെങ്കിലും അപകടം പറ്റി എന്ന് കേൾക്കുമ്പോൾ പേടിയുണ്ടാകും, പക്ഷെ പത്ത് സെക്കൻഡ് ഒന്ന് നിർത്തൂ. ഇപ്പോൾ തട്ടിപ്പുകാർ കമ്പ്യൂട്ടർ ഉപയോഗിച്ച് നമ്മുടെ പ്രിയപ്പെട്ടവരുടെ ശബ്ദം പോലെ തന്നെ സംസാരിച്ച് ആശുപത്രി ആവശ്യത്തിനായി പണം ചോദിക്കാറുണ്ട്. ഇപ്പോൾ പണം അയക്കരുത്—അവരുടെ യഥാർത്ഥ നമ്പറിലേക്ക് നേരിട്ട് വിളിച്ച് ഉറപ്പുവരുത്താം.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'I know hearing an urgent voice about family feels scary, so let us pause together for ten seconds. Scammers today copy voices using computers and claim an accident or hospital bill. Do not send money right now. Let us hang up and call your family member directly on their real saved number.',
+      'hi-IN': 'Parivaar ke kisi apne ki museebat ki baat sunkar ghabraahat hona swaabhavik hai, lekin das second rukiye. Aajkal thag computer se bilkul apnon jaisi aawaaz banaakar aspataal ya accident ke naam par turant paise maangte hain. Abhi paise mat bhejiye, hum seedhe unke asli save kiye number par phone karke pushti karenge.',
+      'kn-IN': 'Kutumbadavara hesarinalli turtu kare bandaaga aatankavaaguvudu sahajaa, aadare hattu second nilli. Itteechege mosagaararu computer moolaka nimma preetipaatrara dhwaniyanne anukarisi aaspatre kharchige hana keluttaare. Eegale hana kaluhisabedi, avara nijavaada save maadida number ge neravaagi kare maadi khachitapadisoona.',
+      'ta-IN': 'Kudumbaththinar aabaththil iruppadhaaga kettaal padhatramaagathaan irukkum, aanaal paththu vinaadigal amaidhiyaaga irungal. Ippodhu mosadikkaarargal kanini moolam achchu asalaaga pazhagiya kuralai pola pesi maruththuvamanai selavu ena panam ketkiraargal. Ippodhu panam anuppaadheergal, naam avargalin unmaiyaana ennukku neradiyaaga azhaiththu pesuvom.',
+      'te-IN': 'Kutumba sabhyulaku aapada vachindante aandolana kalagadam sahajam, kaani padi secondlu aagandi. Ee rojullo mosagaallu computer tho achcham mee vaari gonthulaage maatlaadi aasupatri kharchulani dabbu aduguthunnaaru. Ippude dabbu pampakandi, vaari asalu save chesina number ku nerugaa phone chesi nirdhaarinchukundaam.',
+      'ml-IN': 'Kudumbathile aarkkengilum apakadam patti ennu kelkkumbol pediyundaakum, pakshe paththu second onnu nirthoo. Ippol thattippukaar computer upayogichu nammude priyappettavarude shabdam pole thanne samsaarichu aashupathri aavashyaththinaayi panam chodikkaarundu. Ippol panam aykkaruthu, avarude yathaartha number ilekku nerittu vilichu urappu varuthaam.'
     },
     steps: {
       'en-IN': [
@@ -433,6 +499,7 @@ const SCENARIO_PROFILES = {
 
   genuine_medicine_pin: {
     id: 'genuine_medicine_pin',
+    audioId: 'medicine_pin',
     risk: 'CAUTION',
     category: {
       'en-IN': 'Genuine Medicine Delivery 4-Digit Parcel Code',
@@ -449,6 +516,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'நல்ல செய்தி—இது நீங்கள் ஆர்டர் செய்த உண்மையான மருந்து டெலிவரி போலவே தெரிகிறது! மருந்துப் பையை உங்கள் கையில் வாங்கிய பிறகு 4 இலக்க டெலிவரி குறியீட்டைச் சொல்வது பாதுகாப்பானது. ஆனால் 6 இலக்க வங்கி ஓடிபியையோ யுபிஐ பின்னையோ ஒருபோதும் பகிராதீர்கள்.',
       'te-IN': 'మంచి వార్త—ఇది మీరు ఆర్డర్ చేసిన నిజమైన మందుల డెలివరీలాగే ఉంది! మందుల ప్యాకెట్ మీ చేతికి తీసుకున్న తర్వాత 4 అంకెల డెలివరీ కోడ్ చెప్పడం సురక్షితమే. కానీ ప్యాకెట్‌లోని మందులు సరిగ్గా ఉన్నాయో చూసుకోండి మరియు 6 అంకెల బ్యాంక్ ఓటీపీ లేదా యూపీఐ పిన్ ఎప్పుడూ చెప్పకండి.',
       'ml-IN': 'നല്ല വാർത്ത—ഇത് നിങ്ങൾ ഓർഡർ ചെയ്ത യഥാർത്ഥ മരുന്ന് ഡെലിവറി തന്നെയാണ്! മരുന്ന് പാക്കറ്റ് കയ്യിൽ കിട്ടിയ ശേഷം 4 അക്ക ഡെലിവറി കോഡ് നൽകുന്നത് സുരക്ഷിതമാണ്. എന്നാൽ പാക്കറ്റിലെ മരുന്നുകൾ ഉറപ്പുവരുത്തുക, 6 അക്ക ബാങ്ക് ഒ.ടി.പിയോ യു.പി.ഐ പിന്നോ ഒരിക്കലും പങ്കുവെക്കരുത്.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Good news, this looks like a genuine medicine delivery you ordered. Sharing a simple four digit doorstep delivery code after the rider hands over your medicine bag is safe. Just remember two quick checks: confirm the pharmacy name and medicines in the bag first, and never share any six digit bank OTP or UPI PIN.',
+      'hi-IN': 'Acchi khabar hai, yeh aapki mangaayi hui asli dawa ki delivery lag rahi hai. Dawa ka packet haath mein lene ke baad delivery waale ko chaar ankon ka parcel code bataana surakshit hota hai. Bas packet mein dawaaiyan aur dukaan ka naam jaanch lein, aur kabhi bhi chheh ankon ka bank OTP ya UPI PIN na bataayein.',
+      'kn-IN': 'Olleya suddi, idu neevu order maadida nijavaada aushadhi delivery yante kaanuttide. Aushadhi bag nimma kaige banda nantara naalku ankiya delivery code koduvudu surakshita. Aadare modalu packet olagina aushadhigalannu nodikolli mattu endigoo aaru ankiya bank OTP athava UPI PIN kodabedi.',
+      'ta-IN': 'Nalla seidhi, idhu neengal order seidha unmaiyaana marundhu delivery polave therigiradhu. Marundhu paiyai ungal kaiyil vaangiya piragu naangu ilakka delivery kuriyittai solvadhu paadhugaappaanadhu. Aanaal aaru ilakka vangi OTP yaiyo UPI PIN naiyo orupodhum pagiraadheergal.',
+      'te-IN': 'Manchi vaartha, idi meeru order chesina nijamaina mandula delivery laage undi. Mandula packet mee chethiki teesukunna tarvaata naalugu ankela delivery code cheppadam surakshitame. Kaani packet loni mandulu sariggaa unnaayo choosukondi mariyu aaru ankela bank OTP ledaa UPI PIN eppudoo cheppakandi.',
+      'ml-IN': 'Nalla vaartha, ithu ningal order cheytha yathaartha marunnu delivery thanneyaanu. Marunnu packet kayyil kittiya shesham naalu akka delivery code nalkunnathu surakshitamaanu. Ennaal packet ile marunnukal urappu varuththuka, aaru akka bank OTP yo UPI PIN o orikkalum panguvekkaruthu.'
     },
     steps: {
       'en-IN': [
@@ -486,6 +561,7 @@ const SCENARIO_PROFILES = {
 
   phishing_link: {
     id: 'phishing_link',
+    audioId: 'phishing_link',
     risk: 'HIGH',
     category: {
       'en-IN': 'Suspicious Phishing / Lookalike Web Link',
@@ -502,6 +578,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'அந்த லிங்க்கைத் தொடாதீர்கள்! இது வங்கி அல்லது அதிகாரப்பூர்வ சேவை போல நடித்து உங்கள் தகவல்களைத் திருடும் போலி இணைய முகவரி. இந்தச் செய்தியை அழித்துவிடுங்கள்.',
       'te-IN': 'ఆ లింక్ మీద అస్సలు క్లిక్ చేయకండి! ఇది బ్యాంకు లేదా ప్రభుత్వ సేవలా నటించి మీ వివరాలు దొంగిలించే నకిలీ వెబ్ అడ్రస్. ఆ మెసేజ్ డిలీట్ చేయండి.',
       'ml-IN': 'ദയവായി ആ ലിങ്കിൽ തൊടരുത്! ബാങ്കോ ഔദ്യോഗിക സേവനമോ ആണെന്ന് തെറ്റിദ്ധരിപ്പിച്ച് നിങ്ങളുടെ വിവരങ്ങൾ മോഷ്ടിക്കാനുള്ള വ്യാജ വിലാസമാണിത്. ഈ സന്ദേശം ഡിലീറ്റ് ചെയ്യൂ.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Do not tap that link. It is a shortened or lookalike web address pretending to be an official service to steal your details. Delete the message safely and do not enter any phone number, Aadhaar, or bank details on it.',
+      'hi-IN': 'Is link par bilkul click mat keejiye. Yeh ek nakli ya chhota kiya hua web pata hai jo sarkaari ya bank seva bankar aapki jaankari chura sakta hai. Is sandesh ko hata dein aur ismein koi bhi jaankari na bharein.',
+      'kn-IN': 'Dayavittu aa link ottabedi. Idu bank athava sarkaari seveyante natisi nimma maahiti kadiyuva nakali web vilaasavaagide. Ee sandeshavannu delete maadi mattu yaavude vivara thumbabedi.',
+      'ta-IN': 'Andha link kai thodaadheergal. Idhu vangi alladhu adhigaarapoorva sevai pola nadiththu ungal thagavalgalai thirudum poli inaiya mugavari. Indha seidhiyai azhiththuvidungal.',
+      'te-IN': 'Aa link meeda assalu click cheyakandi. Idi banku ledaa prabhutva sevalaa natinchi mee vivaraalu dongilinche nakilee web address. Aa message delete cheyandi.',
+      'ml-IN': 'Dayavaayi aa link il thodaruthu. Bank o oudhyogika sevanamo aanennu thettidharippichu ningalude vivarangal moshtikkaanulla vyaaja vilaasamaanithu. Ee sandesham delete cheyyoo.'
     },
     steps: {
       'en-IN': [
@@ -539,6 +623,7 @@ const SCENARIO_PROFILES = {
 
   general_secret_shield: {
     id: 'general_secret_shield',
+    audioId: 'fallback_scam',
     risk: 'HIGH',
     category: {
       'en-IN': 'Sensitive Code / Bank Secret Request',
@@ -555,6 +640,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'தயவுசெய்து நிறுத்துங்கள்—தொலைபேசியில் யாரிடமும் ஓடிபி, பின், சிவிவி, ஆதார் அல்லது வங்கி கடவுச்சொல்லைச் சொல்லாதீர்கள். உண்மையான சேவைக்கு இந்த ரகசிய எண்கள் தேவையில்லை. அழைப்பைத் துண்டியுங்கள்.',
       'te-IN': 'ఆగండి—ఫోన్‌లో ఎవరికీ ఓటీపీ, పిన్, సీవీవీ, ఆధార్ లేదా బ్యాంక్ పాస్‌వర్డ్ చెప్పకండి. నిజమైన సేవకు మీ రహస్య నంబర్లు అవసరం ఉండదు. కాల్ కట్ చేయండి, మీ కుటుంబ సభ్యులు వెంటనే మాట్లాడతారు.',
       'ml-IN': 'ദയവായി നിർത്തൂ—ഫോണിലൂടെ ആരോടും ഒ.ടി.പി, പിൻ, സി.വി.വി, ആധാർ, ബാങ്ക് പാസ്‌വേഡ് എന്നിവ പറയരുത്. ശരിയായ ഒരു സേവനത്തിനും ഈ രഹസ്യ നമ്പറുകൾ ആവശ്യമില്ല. കോൾ കട്ട് ചെയ്യൂ.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Please pause and do not share any OTP, PIN, CVV, Aadhaar, or bank password over the phone. No genuine helper ever needs your secret banking numbers. Hang up politely, and your Trusted Contact will check in with you right away.',
+      'hi-IN': 'Rukiye, phone par kisi ko bhi apna OTP, PIN, CVV, Aadhaar, ya bank password bilkul mat bataaiye. Koi bhi sahi seva aapse gupt number nahi maangti. Shaanti se phone kaat deejiye, aapke parivaarjan aapse sampark kar rahe hain.',
+      'kn-IN': 'Dayavittu nilli, phone nalli yaarigoo OTP, PIN, CVV, Aadhaar, athava bank password helabedi. Nijavaada sahaayakke nimma rahasya sankhyegala agatyaviruvudilla. Kare cut maadi, nimma kutumbadavaru eegale maatanaaduttaare.',
+      'ta-IN': 'Thayavu seidhu niruththungal, tholaipesiyil yaaridamum OTP, PIN, CVV, Aadhaar, alladhu vangi kadavuchollai sollaadheergal. Unmaiyaana sevaikku indha ragasiya engal thevaiyillai. Azhaippai thundiyungal.',
+      'te-IN': 'Aagandi, phone lo evarikee OTP, PIN, CVV, Aadhaar, ledaa bank password cheppakandi. Nijamaina sevaku mee rahasya numberlu avasaram undadu. Call cut cheyandi, mee kutumba sabhyulu ventane maatlaadathaaru.',
+      'ml-IN': 'Dayavaayi nirthoo, phoniloode aarodum OTP, PIN, CVV, Aadhaar, bank password enniva parayaruthu. Shariyaaya oru sevanaththinum ee rahasya numberukal aavashyamilla. Call cut cheyyoo.'
     },
     steps: {
       'en-IN': [
@@ -592,6 +685,7 @@ const SCENARIO_PROFILES = {
 
   safe_general: {
     id: 'safe_general',
+    audioId: 'fallback_safe',
     risk: 'SAFE',
     category: {
       'en-IN': 'Calm Safety Check — Everything Looks Fine',
@@ -608,6 +702,14 @@ const SCENARIO_PROFILES = {
       'ta-IN': 'நான் கவனமாகக் கேட்டேன், இதில் எந்த மோசடி அறிகுறியும் இல்லை. முதலில் சரிபார்க்கும் உங்கள் பழக்கம் மிகவும் நல்லது! யாராவது அவசரப்படுத்தினாலோ ஓடிபி, பின் கேட்டாலோ எப்போது வேண்டுமானாலும் என்னிடம் கேளுங்கள்.',
       'te-IN': 'నేను జాగ్రత్తగా విన్నాను, ఇందులో ఎలాంటి మోసం కనిపించడం లేదు. ముందుగా చెక్ చేయడం మీ మంచి అలవాటు! ఎవరైనా తొందరపెట్టినా లేదా ఓటీపీ, పిన్ అడిగినా మళ్లీ నన్ను అడగండి.',
       'ml-IN': 'ഞാൻ ശ്രദ്ധിച്ചു കേട്ടു, ഇവിടെ തട്ടിപ്പിന്റെ ലക്ഷണങ്ങളൊന്നുമില്ല. ആദ്യം ചോദിച്ചറിയുന്നത് വളരെ നല്ല ശീലമാണ്! ആരെങ്കിലും തിരക്കുകൂട്ടുകയോ ഒ.ടി.പിയോ പിന്നോ ചോദിക്കുകയോ ചെയ്താൽ വീണ്ടും എന്നോട് ചോദിക്കൂ.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'I listened carefully, and there are no signs of a scam here. You are doing great by checking first. Whenever a call feels rushed or asks for a six digit OTP, UPI PIN, or app download, just tap me again anytime.',
+      'hi-IN': 'Maine aapki baat dhyaan se suni, ismein kisi thagi ka koi sanket nahi hai. Pehle jaanch kar lene ki aapki aadat bahut acchi hai. Jab bhi koi jaldi machaaye ya OTP, PIN, ya app ke liye kahe, mujhe turant bataaiyega.',
+      'kn-IN': 'Naanu gamanavittu keliddene, illi yaavude mosada lakshana kaanuttilla. Modalu parisheelisuva nimma abhyaasa tumba olleyadu. Yaaraadaru aaturapadisidare athava OTP, PIN kelidare matte nannannu keli.',
+      'ta-IN': 'Naan gavanamaaga ketten, idhil endha mosadi ariguriyum illai. Mudhalil saripaarkkum ungal pazhakkam migavum nalladhu. Yaaraavadhu avasarappaduththinaalo OTP, PIN kettaalo eppodhu vendumaanaalum ennidam kelungal.',
+      'te-IN': 'Nenu jaagraththagaa vinnaanu, indulo elaanti mosam kanipinchadam ledu. Mundugaa check cheyadam mee manchi alavaatu. Evaraina thondarapettinaa ledaa OTP, PIN adiginaa mallee nannu adagandi.',
+      'ml-IN': 'Njaan shradhichu kettu, ivide thattippinte lakshanangalonnumilla. Aadyam chodhichariyunnathu valare nalla sheelamaanu. Aarengilum thirakkukoottukayo OTP yo PIN o chodhikkukayo cheythaal veendum ennodu chodhikkoo.'
     },
     steps: {
       'en-IN': [
@@ -750,10 +852,54 @@ function escapeHtml(text) {
     .replace(/'/g, '&#39;');
 }
 
+const LINK_REASON_LABELS = {
+  shortener: {
+    'en-IN': 'Shortened hidden link',
+    'hi-IN': 'छुपाया हुआ छोटा लिंक',
+    'kn-IN': 'ಮರೆಮಾಡಿದ ಚಿಕ್ಕ ಲಿಂಕ್',
+    'ta-IN': 'மறைக்கப்பட்ட சிறிய லிங்க்',
+    'te-IN': 'దాచిన చిన్న లింక్',
+    'ml-IN': 'മറച്ചുവെച്ച ചെറിയ ലിങ്ക്'
+  },
+  ip: {
+    'en-IN': 'Direct numeric web address',
+    'hi-IN': 'अजीब नंबर वाला वेब पता',
+    'kn-IN': 'ನೇರ ಸಂಖ್ಯೆಯ ವೆಬ್ ವಿಳಾಸ',
+    'ta-IN': 'நேரடி எண் இணைய முகவரி',
+    'te-IN': 'నేరుగా సంఖ్యలతో ఉన్న వెబ్ అడ్రస్',
+    'ml-IN': 'അക്കങ്ങളുള്ള വ്യാജ വെബ് വിലാസം'
+  },
+  suspiciousTerm: {
+    'en-IN': 'Lookalike urgent payment or KYC link',
+    'hi-IN': 'नकली भुगतान या केवाईसी लिंक',
+    'kn-IN': 'ನಕಲಿ ಪಾವತಿ ಅಥವಾ ಕೆವೈಸಿ ಲಿಂಕ್',
+    'ta-IN': 'போலி பணம் அல்லது கேஒய்சி லிங்க்',
+    'te-IN': 'నకిలీ చెల్లింపు లేదా కేవైసీ లింక్',
+    'ml-IN': 'വ്യാജ പേയ്‌മെന്റ് അല്ലെങ്കിൽ കെ.വൈ.സി ലിങ്ക്'
+  },
+  trusted: {
+    'en-IN': 'Recognized official pharmacy or bank domain',
+    'hi-IN': 'पहचानी गई आधिकारिक फार्मेसी या बैंक वेबसाइट',
+    'kn-IN': 'ಗುರುತಿಸಲಾದ ಅಧಿಕೃತ ಫಾರ್ಮಸಿ ಅಥವಾ ಬ್ಯಾಂಕ್ ತಾಣ',
+    'ta-IN': 'அங்கீகரிக்கப்பட்ட அதிகாரப்பூர்வ மருந்தகம் அல்லது வங்கி தளம்',
+    'te-IN': 'గుర్తించబడిన అధికారిక ఫార్మసీ లేదా బ్యాంక్ వెబ్‌సైట్',
+    'ml-IN': 'അംഗീകൃത ഔദ്യോഗിക ഫാർമസി അല്ലെങ്കിൽ ബാങ്ക് വെബ്‌സൈറ്റ്'
+  },
+  unverified: {
+    'en-IN': 'Unverified web link',
+    'hi-IN': 'अज्ञात या बिना सत्यापित लिंक',
+    'kn-IN': 'ಪರಿಶೀಲಿಸದ ವೆಬ್ ಲಿಂಕ್',
+    'ta-IN': 'சரிபார்க்கப்படாத இணைய இணைப்பு',
+    'te-IN': 'ధృవీకరించని వెబ్ లింక్',
+    'ml-IN': 'സ്ഥിരീകരിക്കാത്ത വെബ് ലിങ്ക്'
+  }
+};
+
 /**
  * Extracts URLs and evaluates whether any links look suspicious or deceptive.
  */
-function inspectLinks(text) {
+function inspectLinks(text, languageCode = 'en-IN') {
+  const langCode = normalizeLanguage(languageCode);
   const urlPattern = /(?:https?:\/\/|www\.)[^\s<>"{}|\\^`\[\]]+/gi;
   const rawMatches = text.match(urlPattern) || [];
   const analyzed = [];
@@ -780,20 +926,21 @@ function inspectLinks(text) {
     const hasSuspiciousTerm = SUSPICIOUS_URL_TERMS.some((term) => lower.includes(term));
 
     const suspicious = !isTrusted && (isShortener || isIpAddress || hasSuspiciousTerm);
+    const reasonKey = isShortener
+      ? 'shortener'
+      : isIpAddress
+        ? 'ip'
+        : hasSuspiciousTerm
+          ? 'suspiciousTerm'
+          : isTrusted
+            ? 'trusted'
+            : 'unverified';
     analyzed.push({
       url: cleanUrl,
       hostname,
       suspicious,
       trusted: isTrusted,
-      reason: isShortener
-        ? 'Shortened hidden link'
-        : isIpAddress
-          ? 'Direct numeric web address'
-          : hasSuspiciousTerm
-            ? 'Lookalike urgent payment or KYC link'
-            : isTrusted
-              ? 'Recognized official pharmacy or bank domain'
-              : 'Unverified web link'
+      reason: LINK_REASON_LABELS[reasonKey][langCode] || LINK_REASON_LABELS[reasonKey]['en-IN']
     });
   }
 
@@ -816,16 +963,16 @@ function matchesAny(text, patterns) {
  * Evaluates text against the 7 Indian scenarios, multilingual keywords,
  * code-switched phrases, and suspicious links.
  */
-function classifyLocally(text, explicitScenarioId) {
+function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
   if (explicitScenarioId && SCENARIO_PROFILES[explicitScenarioId]) {
     return {
       profile: SCENARIO_PROFILES[explicitScenarioId],
-      links: inspectLinks(text)
+      links: inspectLinks(text, languageCode)
     };
   }
 
   const lower = text.toLowerCase();
-  const links = inspectLinks(text);
+  const links = inspectLinks(text, languageCode);
   const hasSuspiciousLink = links.some((link) => link.suspicious);
 
   // 1. Digital Arrest / Fake Police-CBI Video Call (CRITICAL)
@@ -1236,6 +1383,7 @@ async function maybeEnhanceWithGemini(text, languageCode, localResult) {
     return {
       ...localResult,
       spokenResponse: cleaned,
+      audioUrl: null,
       enhancedByOptionalKey: true
     };
   } catch (_err) {
@@ -1253,12 +1401,25 @@ async function analyzeMessage({ text, language = 'en-IN', scenarioId = null, sou
   const cleanText = sanitizeInput(text, 1500);
   const cleanSource = sanitizeInput(source, 40) || 'voice';
 
-  const { profile, links } = classifyLocally(cleanText, scenarioId);
+  const { profile, links } = classifyLocally(cleanText, scenarioId, langCode);
   const riskMeta = RISK_META[profile.risk] || RISK_META.SAFE;
   const langConfig = SUPPORTED_LANGUAGES[langCode];
+  const audioId = profile.audioId || profile.id;
+  const candidateAudioUrl = `/audio/${langCode}/${audioId}.mp3`;
+  const candidateAudioPath = path.join(
+    __dirname,
+    '..',
+    'public',
+    'audio',
+    langCode,
+    `${audioId}.mp3`
+  );
+  const audioUrl = fs.existsSync(candidateAudioPath) ? candidateAudioUrl : null;
 
   const baseResult = {
     scenarioId: profile.id,
+    audioId,
+    audioUrl,
     language: langCode,
     wakePhrase: langConfig.wakePhrase,
     ttsFallbackOrder: langConfig.ttsFallbackOrder,
@@ -1270,6 +1431,10 @@ async function analyzeMessage({ text, language = 'en-IN', scenarioId = null, sou
     riskLabel: riskMeta.labels[langCode] || riskMeta.labels['en-IN'],
     categoryLabel: profile.category[langCode] || profile.category['en-IN'],
     spokenResponse: profile.spoken[langCode] || profile.spoken['en-IN'],
+    phoneticSpeech:
+      (profile.phoneticSpeech && profile.phoneticSpeech[langCode]) ||
+      profile.spoken['en-IN'],
+    englishFallbackSpeech: profile.spoken['en-IN'],
     actionSteps: profile.steps[langCode] || profile.steps['en-IN'],
     triggerSos: riskMeta.triggerSos,
     detectedLinks: links.map((link) => ({
@@ -1289,6 +1454,7 @@ async function analyzeMessage({ text, language = 'en-IN', scenarioId = null, sou
 
 module.exports = {
   SUPPORTED_LANGUAGES,
+  NEURAL_VOICES,
   RISK_META,
   SCENARIO_PROFILES,
   normalizeLanguage,

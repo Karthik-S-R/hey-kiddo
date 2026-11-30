@@ -3,8 +3,10 @@
 const path = require('path');
 const crypto = require('crypto');
 const express = require('express');
+const { MsEdgeTTS, OUTPUT_FORMAT } = require('msedge-tts');
 const {
   SUPPORTED_LANGUAGES,
+  NEURAL_VOICES,
   analyzeMessage,
   escapeHtml,
   getOptionalKeyConfig,
@@ -15,6 +17,71 @@ const {
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const OFFLINE_SHIELD_BADGE = 'Running in Local Offline Shield Mode (API Key Optional)';
+const TTS_CACHE_LIMIT = 50;
+const TTS_TIMEOUT_MS = 6000;
+const ttsCache = new Map();
+
+function escapeXml(text) {
+  return String(text || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function synthesizeLiveSpeech(text, langCode) {
+  const voice = NEURAL_VOICES[langCode] || NEURAL_VOICES['en-IN'];
+  const tts = new MsEdgeTTS({
+    connectionTimeoutMs: TTS_TIMEOUT_MS,
+    synthesisTimeoutMs: TTS_TIMEOUT_MS
+  });
+
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        tts.close();
+        reject(new Error('TTS synthesis timed out'));
+      }
+    }, TTS_TIMEOUT_MS);
+
+    const finishError = (err) => {
+      clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        tts.close();
+        reject(err);
+      }
+    };
+
+    tts
+      .setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3)
+      .then(() => {
+        if (settled) return;
+        const chunks = [];
+        const { audioStream } = tts.toStream(escapeXml(text), { rate: '-4%' });
+
+        audioStream.on('data', (chunk) => chunks.push(chunk));
+        audioStream.once('error', finishError);
+        audioStream.once('end', () => {
+          clearTimeout(timer);
+          if (!settled) {
+            settled = true;
+            tts.close();
+            const buffer = Buffer.concat(chunks);
+            if (buffer.length > 0) {
+              resolve(buffer);
+            } else {
+              reject(new Error('Empty audio buffer'));
+            }
+          }
+        });
+      })
+      .catch(finishError);
+  });
+}
 
 // In-memory store for real-time Trusted Contact SOS alerts (capped for safety).
 const MAX_ALERTS = 50;
@@ -134,8 +201,9 @@ app.post('/api/analyze', async (req, res) => {
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const text = sanitizeInput(body.text || '', 1500);
     const scenarioId = sanitizeInput(body.scenarioId || '', 60) || null;
-    const language = normalizeLanguage(body.language);
+    const language = normalizeLanguage(body.language || body.lang);
     const source = sanitizeInput(body.source || 'voice', 40) || 'voice';
+    const skipSos = Boolean(body.skipSos);
 
     if (!text && !scenarioId) {
       return res.status(400).json({
@@ -152,7 +220,7 @@ app.post('/api/analyze', async (req, res) => {
     });
 
     let triggeredAlert = null;
-    if (analysis.triggerSos) {
+    if (analysis.triggerSos && !skipSos) {
       triggeredAlert = createSosAlert({
         scamCategory: analysis.categoryLabel,
         riskLevel: analysis.riskLevel,
@@ -170,6 +238,7 @@ app.post('/api/analyze', async (req, res) => {
       ok: true,
       statusBadge: OFFLINE_SHIELD_BADGE,
       analysis,
+      phoneticSpeech: analysis.phoneticSpeech,
       sosTriggered: Boolean(triggeredAlert),
       alert: triggeredAlert
     });
@@ -177,6 +246,49 @@ app.post('/api/analyze', async (req, res) => {
     return res.status(500).json({
       ok: false,
       message: 'Hey Kiddo could not finish checking that right now. Please try once more.'
+    });
+  }
+});
+
+/**
+ * Live neural TTS endpoint for custom unbundled responses (falls back cleanly when offline).
+ */
+app.post('/api/tts', async (req, res) => {
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const text = sanitizeInput(body.text || '', 800);
+  const langCode = normalizeLanguage(body.lang || body.language);
+
+  if (!text) {
+    return res.status(400).json({
+      ok: false,
+      message: 'Please provide text for speech playback.'
+    });
+  }
+
+  const cacheKey = `${langCode}::${text}`;
+  if (ttsCache.has(cacheKey)) {
+    const cachedBuffer = ttsCache.get(cacheKey);
+    ttsCache.delete(cacheKey);
+    ttsCache.set(cacheKey, cachedBuffer);
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.send(cachedBuffer);
+  }
+
+  try {
+    const audioBuffer = await synthesizeLiveSpeech(text, langCode);
+    if (ttsCache.size >= TTS_CACHE_LIMIT) {
+      const oldestKey = ttsCache.keys().next().value;
+      ttsCache.delete(oldestKey);
+    }
+    ttsCache.set(cacheKey, audioBuffer);
+    res.setHeader('Content-Type', 'audio/mpeg');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.send(audioBuffer);
+  } catch (_err) {
+    return res.status(503).json({
+      ok: false,
+      message: 'Live neural speech is unavailable right now.'
     });
   }
 });

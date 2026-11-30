@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
@@ -26,7 +26,7 @@
     <header class="site-header">
       <div class="brand-lockup">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
             <path
               d="M20 3L6 8.8V19.2C6 28.1 12 35.4 20 38C28 35.4 34 28.1 34 19.2V8.8L20 3Z"
               fill="#1B5E58"
@@ -62,403 +62,475 @@
       </div>
     </header>
 
-    <main class="dual-workspace">
-      <!-- LEFT PANEL: Mobile PWA Frame (Elder Companion) -->
+    <!-- 3-Button Segmented Demo View Switcher -->
+    <nav class="demo-view-bar" id="demo-view-bar" aria-label="Device view switcher">
+      <div class="demo-view-inner">
+        <span class="demo-view-note" id="demo-view-note">
+          Live 2-Device Demo: Elder's Phone + Guardian's Phone
+        </span>
+        <div class="view-switcher" id="view-switcher" role="group" aria-label="Choose phone view">
+          <button type="button" class="view-switch-btn is-active" data-view="split" aria-pressed="true">
+            Split Demo View
+          </button>
+          <button type="button" class="view-switch-btn" data-view="elder" aria-pressed="false">
+            Elder's Phone Only
+          </button>
+          <button type="button" class="view-switch-btn" data-view="guardian" aria-pressed="false">
+            Guardian's Phone Only
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="dual-workspace" id="dual-workspace" data-view="split">
+      <!-- LEFT PANEL: Elder's Phone (Mobile PWA Frame) -->
       <section class="elder-panel" id="elder-panel" aria-label="Hey Kiddo Elder Companion">
-        <div class="pwa-frame">
-          <div class="pwa-topbar">
-            <div class="pwa-topbar-title">
-              <span class="pwa-shield-badge">Local Offline Shield Active</span>
-            </div>
-            <div class="wake-phrase-readout">
-              <span id="wake-label">Wake phrase:</span>
-              <strong id="wake-phrase-value">Hey Kiddo</strong>
-            </div>
+        <div class="pwa-frame phone-bezel">
+          <div class="device-strip device-strip-elder">
+            <span class="device-notch" aria-hidden="true"></span>
+            <span class="device-strip-label">📱 Elder's Phone — What the Elder Sees</span>
           </div>
 
-          <!-- 6-Language Pill Bar -->
-          <section class="panel-section" aria-label="Choose your language">
-            <h2 class="section-heading" id="lang-heading">Choose your language</h2>
-            <div class="language-grid" id="language-pills" role="group" aria-label="Language options">
-              <button type="button" class="lang-pill is-active" data-lang="en-IN">
-                <span class="lang-name">English</span>
-                <span class="lang-wake">Hey Kiddo</span>
-              </button>
-              <button type="button" class="lang-pill" data-lang="hi-IN">
-                <span class="lang-name">हिन्दी</span>
-                <span class="lang-wake">Suno Baccha</span>
-              </button>
-              <button type="button" class="lang-pill" data-lang="kn-IN">
-                <span class="lang-name">ಕನ್ನಡ</span>
-                <span class="lang-wake">Nodu Putta</span>
-              </button>
-              <button type="button" class="lang-pill" data-lang="ta-IN">
-                <span class="lang-name">தமிழ்</span>
-                <span class="lang-wake">Paaru Kannu</span>
-              </button>
-              <button type="button" class="lang-pill" data-lang="te-IN">
-                <span class="lang-name">తెలుగు</span>
-                <span class="lang-wake">Choodu Bangaram</span>
-              </button>
-              <button type="button" class="lang-pill" data-lang="ml-IN">
-                <span class="lang-name">മലയാളം</span>
-                <span class="lang-wake">Kelkku Ponnu</span>
-              </button>
-            </div>
-          </section>
-
-          <!-- 10-Second Trusted Contact Persona Strip -->
-          <section class="panel-section contact-strip" aria-label="Who watches out for you">
-            <div class="section-header-row">
-              <h2 class="section-heading" id="contact-heading">Who watches out for you?</h2>
-              <button
-                type="button"
-                class="text-toggle-btn"
-                id="edit-contact-toggle"
-                aria-expanded="false"
-                aria-controls="contact-details-drawer"
-              >
-                Edit name &amp; phone
-              </button>
-            </div>
-
-            <div class="persona-grid" id="persona-selector" role="radiogroup" aria-label="Trusted Contact role">
-              <button type="button" class="persona-pill is-active" data-persona="Child">Child</button>
-              <button type="button" class="persona-pill" data-persona="Younger Relative">
-                Younger Relative
-              </button>
-              <button type="button" class="persona-pill" data-persona="Trusted Neighbor">
-                Trusted Neighbor
-              </button>
-              <button type="button" class="persona-pill" data-persona="Community Guardian">
-                Community Guardian
-              </button>
-            </div>
-
-            <div class="contact-details-drawer" id="contact-details-drawer" hidden>
-              <div class="field-row">
-                <label class="field-label" for="trusted-name-input">
-                  Trusted Contact name
-                  <input
-                    id="trusted-name-input"
-                    class="large-input"
-                    type="text"
-                    maxlength="60"
-                    value="Priya"
-                    placeholder="For example: Priya or Uncle Ravi"
-                  />
-                </label>
-                <label class="field-label" for="trusted-phone-input">
-                  Phone number for SOS callback
-                  <input
-                    id="trusted-phone-input"
-                    class="large-input"
-                    type="tel"
-                    maxlength="24"
-                    value="+91 98765 43210"
-                    placeholder="+91 98765 43210"
-                  />
-                </label>
+          <div class="phone-body">
+            <!-- 1. Compact 6-Language Pill Bar at the Very Top -->
+            <section class="lang-bar-section" aria-label="Choose your language">
+              <h2 class="sr-only" id="lang-heading">Choose your language</h2>
+              <div class="language-grid" id="language-pills" role="group" aria-label="Language options">
+                <button type="button" class="lang-pill is-active" data-lang="en-IN">
+                  <span class="lang-name">English</span>
+                  <span class="lang-wake">Hey Kiddo</span>
+                </button>
+                <button type="button" class="lang-pill" data-lang="hi-IN">
+                  <span class="lang-name">हिन्दी</span>
+                  <span class="lang-wake">Suno Baccha</span>
+                </button>
+                <button type="button" class="lang-pill" data-lang="kn-IN">
+                  <span class="lang-name">ಕನ್ನಡ</span>
+                  <span class="lang-wake">Nodu Putta</span>
+                </button>
+                <button type="button" class="lang-pill" data-lang="ta-IN">
+                  <span class="lang-name">தமிழ்</span>
+                  <span class="lang-wake">Paaru Kannu</span>
+                </button>
+                <button type="button" class="lang-pill" data-lang="te-IN">
+                  <span class="lang-name">తెలుగు</span>
+                  <span class="lang-wake">Choodu Bangaram</span>
+                </button>
+                <button type="button" class="lang-pill" data-lang="ml-IN">
+                  <span class="lang-name">മലയാളം</span>
+                  <span class="lang-wake">Kelkku Ponnu</span>
+                </button>
               </div>
-            </div>
-          </section>
+            </section>
 
-          <!-- Giant Central Voice Shield Button + Visualizer + Subtitles -->
-          <section class="voice-hero" aria-label="Voice assistant">
-            <p class="voice-greeting" id="voice-greeting">
-              Tap the big button and tell me what the caller or message is asking.
-            </p>
+            <!-- 2. ABOVE THE FOLD: Wake Phrase + Giant Central Voice Mic + Subtitles -->
+            <section class="voice-hero" aria-label="Voice assistant">
+              <div class="wake-phrase-readout">
+                <span id="wake-label">Wake phrase:</span>
+                <strong id="wake-phrase-value">Hey Kiddo</strong>
+              </div>
 
-            <div class="mic-stage">
-              <button
-                type="button"
-                class="mic-button"
-                id="mic-button"
-                aria-pressed="false"
-                aria-label="Tap to speak with Hey Kiddo"
-              >
-                <span class="mic-ring" aria-hidden="true"></span>
-                <span class="mic-icon" aria-hidden="true">
-                  <svg viewBox="0 0 48 48" width="46" height="46" fill="none">
-                    <rect x="17" y="6" width="14" height="24" rx="7" fill="currentColor" />
-                    <path
-                      d="M11 22C11 29.2 16.8 35 24 35C31.2 35 37 29.2 37 22"
-                      stroke="currentColor"
-                      stroke-width="3.5"
-                      stroke-linecap="round"
-                    />
-                    <path
-                      d="M24 35V42M17 42H31"
-                      stroke="currentColor"
-                      stroke-width="3.5"
-                      stroke-linecap="round"
-                    />
+              <p class="voice-greeting" id="voice-greeting">
+                Tap the button and tell me what the caller or message is asking
+              </p>
+
+              <div class="mic-stage">
+                <button
+                  type="button"
+                  class="mic-button"
+                  id="mic-button"
+                  aria-pressed="false"
+                  aria-label="Tap to speak with Hey Kiddo"
+                >
+                  <span class="mic-ring" aria-hidden="true"></span>
+                  <span class="mic-icon" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" width="42" height="42" fill="none">
+                      <rect x="17" y="6" width="14" height="24" rx="7" fill="currentColor" />
+                      <path
+                        d="M11 22C11 29.2 16.8 35 24 35C31.2 35 37 29.2 37 22"
+                        stroke="currentColor"
+                        stroke-width="3.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M24 35V42M17 42H31"
+                        stroke="currentColor"
+                        stroke-width="3.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                  <span class="mic-label" id="mic-button-label">Tap to Speak</span>
+                </button>
+              </div>
+
+              <div class="audio-wave" id="audio-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="voice-controls-row">
+                <button
+                  type="button"
+                  class="control-pill"
+                  id="wake-listener-toggle"
+                  aria-pressed="false"
+                >
+                  Listen for wake phrase
+                </button>
+                <button type="button" class="control-pill" id="voice-mute-toggle" aria-pressed="false">
+                  Voice replies: On
+                </button>
+                <button type="button" class="control-pill" id="replay-voice-btn" disabled>
+                  Hear advice again
+                </button>
+              </div>
+
+              <p class="voice-support-note" id="voice-support-note" aria-live="polite"></p>
+
+              <div class="subtitle-box" id="subtitle-box">
+                <p class="subtitle-caption" id="subtitle-caption">What you shared</p>
+                <p class="subtitle-text" id="live-transcript">
+                  Ready whenever you are. Tap the mic, share a message card, or test a common call below.
+                </p>
+              </div>
+
+              <!-- Quick Type Box for quiet rooms / mic-free use -->
+              <form class="quick-ask-form" id="quick-ask-form">
+                <label class="sr-only" for="quick-ask-input">
+                  Type or speak what happened
+                </label>
+                <input
+                  id="quick-ask-input"
+                  class="large-input"
+                  type="text"
+                  maxlength="400"
+                  placeholder="Or type what they asked, e.g. Caller wants OTP to cancel parcel"
+                />
+                <button type="submit" class="primary-action-btn" id="quick-ask-submit">
+                  Check Now
+                </button>
+              </form>
+            </section>
+
+            <!-- 3. Result / Caution / Scam Card -->
+            <section class="verdict-region" aria-live="polite">
+              <article class="verdict-card is-neutral" id="verdict-card" hidden>
+                <div class="verdict-banner">
+                  <span class="verdict-badge" id="verdict-badge">Checking</span>
+                  <h3 class="verdict-category" id="verdict-category">Safety Result</h3>
+                </div>
+                <p class="verdict-spoken" id="verdict-spoken"></p>
+                <div class="verdict-links" id="verdict-links" hidden></div>
+                <ul class="verdict-steps" id="verdict-steps"></ul>
+                <div class="verdict-sos-notice" id="verdict-sos-notice" hidden></div>
+              </article>
+            </section>
+
+            <!-- 4. Zero-Paste Screen & WhatsApp/SMS Message Scanner -->
+            <section class="panel-section" aria-label="Read my screen or messages">
+              <div class="section-title-group">
+                <span class="section-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
                   </svg>
                 </span>
-                <span class="mic-label" id="mic-button-label">Tap to Speak</span>
-              </button>
-            </div>
-
-            <div class="audio-wave" id="audio-wave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-
-            <div class="voice-controls-row">
-              <button
-                type="button"
-                class="control-pill"
-                id="wake-listener-toggle"
-                aria-pressed="false"
-              >
-                Listen for wake phrase
-              </button>
-              <button type="button" class="control-pill" id="voice-mute-toggle" aria-pressed="false">
-                Voice replies: On
-              </button>
-              <button type="button" class="control-pill" id="replay-voice-btn" disabled>
-                Hear advice again
-              </button>
-            </div>
-
-            <p class="voice-support-note" id="voice-support-note" aria-live="polite"></p>
-
-            <!-- Quick Type Box for quiet rooms / mic-free use -->
-            <form class="quick-ask-form" id="quick-ask-form">
-              <label class="sr-only" for="quick-ask-input">
-                Type or speak what happened
-              </label>
-              <input
-                id="quick-ask-input"
-                class="large-input"
-                type="text"
-                maxlength="400"
-                placeholder="Or type what they asked, like: Caller wants OTP to cancel parcel..."
-              />
-              <button type="submit" class="primary-action-btn" id="quick-ask-submit">
-                Check Now
-              </button>
-            </form>
-          </section>
-
-          <!-- Live Subtitles & Verdict Card -->
-          <section class="verdict-region" aria-live="polite">
-            <div class="subtitle-box" id="subtitle-box">
-              <p class="subtitle-caption" id="subtitle-caption">What you shared</p>
-              <p class="subtitle-text" id="live-transcript">
-                Ready whenever you are. Tap the mic, share a message card, or test a common call below.
+                <h2 class="section-heading" id="scanner-heading">Read My Screen or Messages</h2>
+              </div>
+              <p class="section-helper" id="scanner-helper">
+                Share your screen or tap any message below—no copying needed
               </p>
-            </div>
 
-            <article class="verdict-card is-neutral" id="verdict-card" hidden>
-              <div class="verdict-banner">
-                <span class="verdict-badge" id="verdict-badge">Checking</span>
-                <h3 class="verdict-category" id="verdict-category">Safety Result</h3>
-              </div>
-              <p class="verdict-spoken" id="verdict-spoken"></p>
-              <div class="verdict-links" id="verdict-links" hidden></div>
-              <ul class="verdict-steps" id="verdict-steps"></ul>
-              <div class="verdict-sos-notice" id="verdict-sos-notice" hidden></div>
-            </article>
-          </section>
-
-          <!-- Zero-Paste Screen & WhatsApp/SMS Message Scanner -->
-          <section class="panel-section" aria-label="Read my screen or messages">
-            <h2 class="section-heading" id="scanner-heading">Read My Screen or Messages</h2>
-            <p class="section-helper" id="scanner-helper">
-              Share your screen or tap any message below—no copying or pasting needed.
-            </p>
-
-            <div class="screen-capture-box">
-              <button type="button" class="secondary-action-btn" id="capture-screen-btn">
-                Share Screen to Check
-              </button>
-              <div class="screen-preview-panel" id="screen-preview-panel" hidden>
-                <div class="screen-preview-header">
-                  <strong id="screen-preview-title">Captured screen preview</strong>
-                  <button type="button" class="text-toggle-btn" id="stop-screen-btn">
-                    Close preview
-                  </button>
-                </div>
-                <canvas id="screen-canvas" class="screen-canvas"></canvas>
-                <p class="screen-guide-prompt">What do you see on this screen?</p>
-                <div class="screen-quick-checks">
-                  <button type="button" class="mini-check-btn" data-screen-scenario="utility_screenshare">
-                    Asks to install AnyDesk or QuickSupport
-                  </button>
-                  <button type="button" class="mini-check-btn" data-screen-scenario="bank_kyc_freeze">
-                    Shows a bank KYC or pension freeze link
-                  </button>
-                  <button type="button" class="mini-check-btn" data-screen-scenario="upi_qr_pin">
-                    Asks to scan QR or enter UPI PIN for money
-                  </button>
-                  <button type="button" class="mini-check-btn" data-screen-scenario="genuine_medicine_pin">
-                    Shows a 4-digit pharmacy delivery code
-                  </button>
+              <div class="screen-capture-box">
+                <button type="button" class="secondary-action-btn" id="capture-screen-btn">
+                  Share Screen to Check
+                </button>
+                <div class="screen-preview-panel" id="screen-preview-panel" hidden>
+                  <div class="screen-preview-header">
+                    <strong id="screen-preview-title">Captured screen preview</strong>
+                    <button type="button" class="text-toggle-btn" id="stop-screen-btn">
+                      Close preview
+                    </button>
+                  </div>
+                  <canvas id="screen-canvas" class="screen-canvas"></canvas>
+                  <p class="screen-guide-prompt">What do you see on this screen?</p>
+                  <div class="screen-quick-checks">
+                    <button type="button" class="mini-check-btn" data-screen-scenario="utility_screenshare">
+                      Asks to install AnyDesk or QuickSupport
+                    </button>
+                    <button type="button" class="mini-check-btn" data-screen-scenario="bank_kyc_freeze">
+                      Shows a bank KYC or pension freeze link
+                    </button>
+                    <button type="button" class="mini-check-btn" data-screen-scenario="upi_qr_pin">
+                      Asks to scan QR or enter UPI PIN for money
+                    </button>
+                    <button type="button" class="mini-check-btn" data-screen-scenario="genuine_medicine_pin">
+                      Shows a 4-digit pharmacy delivery code
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div class="message-cards-grid" id="message-cards-grid">
-              <button
-                type="button"
-                class="sms-card"
-                data-card-text="Dear SBI customer, your pension & YONO KYC expires tonight. Update immediately at https://sbi-kyc-verify-now.in/login or your account will be frozen."
-              >
-                <span class="sms-sender">Unknown SMS (Bank Alert)</span>
-                <span class="sms-body">
-                  Dear SBI customer, your pension KYC expires tonight. Tap
-                  <span class="sms-url-preview">https://sbi-kyc-verify-now.in/login</span> or account will freeze.
-                </span>
-              </button>
+              <div class="message-cards-grid" id="message-cards-grid">
+                <button
+                  type="button"
+                  class="sms-card"
+                  data-card-text="Dear SBI customer, your pension & YONO KYC expires tonight. Update immediately at https://sbi-kyc-verify-now.in/login or your account will be frozen."
+                >
+                  <span class="sms-sender">Unknown SMS (Bank Alert)</span>
+                  <span class="sms-body">
+                    Dear SBI customer, your pension KYC expires tonight. Tap
+                    <span class="sms-url-preview">https://sbi-kyc-verify-now.in/login</span> or account will freeze.
+                  </span>
+                </button>
 
-              <button
-                type="button"
-                class="sms-card"
-                data-card-text="URGENT ELECTRICITY NOTICE: Your power will disconnect tonight at 9:30 PM due to unpaid bill. Tap http://bit.ly/ebill-disconnect-pay and install QuickSupport."
-              >
-                <span class="sms-sender">WhatsApp Notice (Power Bill)</span>
-                <span class="sms-body">
-                  Power will disconnect tonight 9:30 PM. Tap
-                  <span class="sms-url-preview">http://bit.ly/ebill-disconnect-pay</span> and install QuickSupport.
-                </span>
-              </button>
+                <button
+                  type="button"
+                  class="sms-card"
+                  data-card-text="URGENT ELECTRICITY NOTICE: Your power will disconnect tonight at 9:30 PM due to unpaid bill. Tap http://bit.ly/ebill-disconnect-pay and install QuickSupport."
+                >
+                  <span class="sms-sender">WhatsApp Notice (Power Bill)</span>
+                  <span class="sms-body">
+                    Power will disconnect tonight 9:30 PM. Tap
+                    <span class="sms-url-preview">http://bit.ly/ebill-disconnect-pay</span> and install QuickSupport.
+                  </span>
+                </button>
 
-              <button
-                type="button"
-                class="sms-card"
-                data-card-text="Apollo Pharmacy: Your monthly medicines are at your gate! Share 4-digit delivery code 4821 with rider Ramesh after checking your medicine bag. https://www.apollopharmacy.in"
-              >
-                <span class="sms-sender">Apollo Pharmacy Order</span>
-                <span class="sms-body">
-                  Your monthly medicines are at your gate! Share 4-digit delivery code 4821 after checking your medicine bag.
-                </span>
-              </button>
-            </div>
-          </section>
+                <button
+                  type="button"
+                  class="sms-card"
+                  data-card-text="Apollo Pharmacy: Your monthly medicines are at your gate! Share 4-digit delivery code 4821 with rider Ramesh after checking your medicine bag. https://www.apollopharmacy.in"
+                >
+                  <span class="sms-sender">Apollo Pharmacy Order</span>
+                  <span class="sms-body">
+                    Your monthly medicines are at your gate. Share 4-digit delivery code 4821 after checking your medicine bag.
+                  </span>
+                </button>
+              </div>
+            </section>
 
-          <!-- 7 One-Tap Simulation Chips -->
-          <section class="panel-section" aria-label="Try common phone and doorstep situations">
-            <h2 class="section-heading" id="scenarios-heading">Try Common Situations (7 Scenarios)</h2>
-            <p class="section-helper" id="scenarios-helper">
-              Tap any card to hear how Hey Kiddo protects you in real time.
-            </p>
-            <div class="scenario-chips-grid" id="scenario-chips-grid">
-              <button
-                type="button"
-                class="scenario-chip"
-                data-scenario="fake_delivery_otp"
-                data-prompt="A delivery boy at my door says he will cancel a parcel I never ordered and is asking for the 6-digit OTP on my phone."
-              >
-                <span class="chip-title">1. Doorstep Fake Delivery Cancellation OTP</span>
-                <span class="chip-tag is-danger">High Risk</span>
-              </button>
+            <!-- 5. 7 One-Tap Simulation Chips -->
+            <section class="panel-section" aria-label="Try common phone and doorstep situations">
+              <div class="section-header-row">
+                <div class="section-title-group">
+                  <span class="section-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                  </span>
+                  <h2 class="section-heading" id="scenarios-heading">Try Common Situations</h2>
+                </div>
+                <span class="section-meta-count">7 scenarios</span>
+              </div>
+              <p class="section-helper" id="scenarios-helper">
+                Tap any card to hear how Hey Kiddo protects you
+              </p>
+              <div class="scenario-chips-grid" id="scenario-chips-grid">
+                <button
+                  type="button"
+                  class="scenario-chip"
+                  data-scenario="fake_delivery_otp"
+                  data-prompt="A delivery boy at my door says he will cancel a parcel I never ordered and is asking for the 6-digit OTP on my phone."
+                >
+                  <span class="chip-title">Doorstep Fake Delivery Cancellation OTP</span>
+                  <span class="chip-tag is-danger">High Risk</span>
+                </button>
 
-              <button
-                type="button"
-                class="scenario-chip"
-                data-scenario="digital_arrest"
-                data-prompt="Someone in a police uniform on a WhatsApp video call says I am under Digital Arrest by CBI for a customs parcel and cannot hang up."
-              >
-                <span class="chip-title">2. "Digital Arrest" / Fake Police-CBI Video Call</span>
-                <span class="chip-tag is-critical">Critical Alert</span>
-              </button>
+                <button
+                  type="button"
+                  class="scenario-chip"
+                  data-scenario="digital_arrest"
+                  data-prompt="Someone in a police uniform on a WhatsApp video call says I am under Digital Arrest by CBI for a customs parcel and cannot hang up."
+                >
+                  <span class="chip-title">"Digital Arrest" / Fake Police-CBI Video Call</span>
+                  <span class="chip-tag is-critical">Critical Alert</span>
+                </button>
 
-              <button
-                type="button"
-                class="scenario-chip"
-                data-scenario="bank_kyc_freeze"
-                data-prompt="A caller says they are from my bank and my pension account will be frozen today unless I read out my KYC OTP."
-              >
-                <span class="chip-title">3. Bank KYC / Pension Account Freeze Call</span>
-                <span class="chip-tag is-danger">High Risk</span>
-              </button>
+                <button
+                  type="button"
+                  class="scenario-chip"
+                  data-scenario="bank_kyc_freeze"
+                  data-prompt="A caller says they are from my bank and my pension account will be frozen today unless I read out my KYC OTP."
+                >
+                  <span class="chip-title">Bank KYC / Pension Account Freeze Call</span>
+                  <span class="chip-tag is-danger">High Risk</span>
+                </button>
 
-              <button
-                type="button"
-                class="scenario-chip"
-                data-scenario="utility_screenshare"
-                data-prompt="They called saying my electricity will be cut off tonight and told me to download AnyDesk and QuickSupport to fix the bill."
-              >
-                <span class="chip-title">4. Electricity Cut + AnyDesk Screen-Share Trap</span>
-                <span class="chip-tag is-danger">High Risk</span>
-              </button>
+                <button
+                  type="button"
+                  class="scenario-chip"
+                  data-scenario="utility_screenshare"
+                  data-prompt="They called saying my electricity will be cut off tonight and told me to download AnyDesk and QuickSupport to fix the bill."
+                >
+                  <span class="chip-title">Electricity Cut + AnyDesk Screen-Share Trap</span>
+                  <span class="chip-tag is-danger">High Risk</span>
+                </button>
 
-              <button
-                type="button"
-                class="scenario-chip"
-                data-scenario="upi_qr_pin"
-                data-prompt="A stranger says he sent 5000 rupees by mistake and wants me to scan a QR code and enter my UPI PIN to receive the return."
-              >
-                <span class="chip-title">5. Wrong UPI / Scan QR &amp; Enter PIN Trap</span>
-                <span class="chip-tag is-danger">High Risk</span>
-              </button>
+                <button
+                  type="button"
+                  class="scenario-chip"
+                  data-scenario="upi_qr_pin"
+                  data-prompt="A stranger says he sent 5000 rupees by mistake and wants me to scan a QR code and enter my UPI PIN to receive the return."
+                >
+                  <span class="chip-title">Wrong UPI / Scan QR &amp; Enter PIN Trap</span>
+                  <span class="chip-tag is-danger">High Risk</span>
+                </button>
 
-              <button
-                type="button"
-                class="scenario-chip"
-                data-scenario="relative_voice_clone"
-                data-prompt="A voice that sounded just like my son from an unknown number says he is in a hospital accident emergency and needs money transferred urgently."
-              >
-                <span class="chip-title">6. Fake Relative / Voice Clone Hospital Emergency</span>
-                <span class="chip-tag is-danger">High Risk</span>
-              </button>
+                <button
+                  type="button"
+                  class="scenario-chip"
+                  data-scenario="relative_voice_clone"
+                  data-prompt="A voice that sounded just like my son from an unknown number says he is in a hospital accident emergency and needs money transferred urgently."
+                >
+                  <span class="chip-title">Fake Relative / Voice Clone Hospital Emergency</span>
+                  <span class="chip-tag is-danger">High Risk</span>
+                </button>
 
-              <button
-                type="button"
-                class="scenario-chip"
-                data-scenario="genuine_medicine_pin"
-                data-prompt="Apollo Pharmacy rider is at my gate with the medicine tablets I ordered and wants my 4-digit delivery confirmation code."
-              >
-                <span class="chip-title">7. Genuine Medicine 4-Digit Delivery PIN</span>
-                <span class="chip-tag is-caution">Safe with Caution</span>
-              </button>
-            </div>
-          </section>
+                <button
+                  type="button"
+                  class="scenario-chip"
+                  data-scenario="genuine_medicine_pin"
+                  data-prompt="Apollo Pharmacy rider is at my gate with the medicine tablets I ordered and wants my 4-digit delivery confirmation code."
+                >
+                  <span class="chip-title">Genuine Medicine 4-Digit Delivery PIN</span>
+                  <span class="chip-tag is-caution">Safe with Caution</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- 6. Collapsible Guardian Setup Strip (Collapsed by Default) -->
+            <section class="panel-section contact-strip" aria-label="Trusted Contact settings">
+              <div class="compact-contact-bar">
+                <div class="section-title-group">
+                  <span class="section-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                  </span>
+                  <span class="protected-summary" id="protected-by-summary">
+                    Protected by: <strong>Priya</strong> (Child)
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="text-toggle-btn"
+                  id="edit-contact-toggle"
+                  aria-expanded="false"
+                  aria-controls="contact-details-drawer"
+                >
+                  Change
+                </button>
+              </div>
+
+              <div class="contact-details-drawer" id="contact-details-drawer" hidden>
+                <h2 class="section-heading drawer-heading" id="contact-heading">Who watches out for you?</h2>
+                <div class="persona-grid" id="persona-selector" role="radiogroup" aria-label="Trusted Contact role">
+                  <button type="button" class="persona-pill is-active" data-persona="Child">Child</button>
+                  <button type="button" class="persona-pill" data-persona="Younger Relative">
+                    Younger Relative
+                  </button>
+                  <button type="button" class="persona-pill" data-persona="Trusted Neighbor">
+                    Trusted Neighbor
+                  </button>
+                  <button type="button" class="persona-pill" data-persona="Community Guardian">
+                    Community Guardian
+                  </button>
+                </div>
+
+                <div class="field-row">
+                  <label class="field-label" for="trusted-name-input">
+                    Trusted Contact name
+                    <input
+                      id="trusted-name-input"
+                      class="large-input"
+                      type="text"
+                      maxlength="60"
+                      value="Priya"
+                      placeholder="For example: Priya or Uncle Ravi"
+                    />
+                  </label>
+                  <label class="field-label" for="trusted-phone-input">
+                    Phone number for SOS callback
+                    <input
+                      id="trusted-phone-input"
+                      class="large-input"
+                      type="tel"
+                      maxlength="24"
+                      value="+91 98765 43210"
+                      placeholder="+91 98765 43210"
+                    />
+                  </label>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
       </section>
 
-      <!-- RIGHT PANEL: Live Trusted Contact SOS Dashboard -->
+      <!-- RIGHT PANEL: Guardian's Phone (Live Trusted Contact SOS Dashboard) -->
       <aside class="sos-panel" id="sos-panel" aria-label="Trusted Contact SOS Dashboard">
-        <div class="sos-shell">
-          <div class="sos-header">
-            <div>
-              <h2 class="sos-title">Trusted Contact SOS Dashboard</h2>
-              <p class="sos-subtitle" id="sos-contact-summary">
-                Watching out as Priya (Child) at +91 98765 43210
-              </p>
-            </div>
-            <div class="sos-connection-badge" id="sos-connection-badge">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Live Shield Link Ready</span>
-            </div>
+        <div class="sos-shell phone-bezel">
+          <div class="device-strip device-strip-guardian">
+            <span class="device-notch" aria-hidden="true"></span>
+            <span class="device-strip-label" id="guardian-device-title">
+              📲 Guardian's Phone — What Priya Sees
+            </span>
           </div>
 
-          <div class="sos-summary-banner is-calm" id="sos-summary-banner" role="status">
-            <div class="sos-summary-text">
-              <strong id="sos-summary-heading">All Calm — No Active Scam Alerts</strong>
-              <p id="sos-summary-desc">
-                Whenever Hey Kiddo detects a High Risk or Critical Alert scam on the left, an emergency alert appears here right away.
-              </p>
+          <div class="phone-body sos-body">
+            <div class="sos-header">
+              <div>
+                <h2 class="sos-title">Trusted Contact SOS Dashboard</h2>
+                <p class="sos-subtitle" id="sos-contact-summary">
+                  Watching out as Priya (Child) at +91 98765 43210
+                </p>
+              </div>
+              <div class="sos-connection-badge" id="sos-connection-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Live Shield Link Ready</span>
+              </div>
             </div>
-            <div class="sos-summary-actions">
-              <button type="button" class="call-elder-btn" id="hero-call-elder-btn">
-                Call Elder Back Now
+
+            <div class="sos-summary-banner is-calm" id="sos-summary-banner" role="status">
+              <div class="sos-summary-text">
+                <strong id="sos-summary-heading">All Calm — No Active Scam Alerts</strong>
+                <p id="sos-summary-desc">
+                  Whenever Hey Kiddo detects a High Risk or Critical Alert scam on the left, an emergency alert appears here right away.
+                </p>
+              </div>
+              <div class="sos-summary-actions">
+                <button type="button" class="call-elder-btn" id="hero-call-elder-btn">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span>Call Elder Back Now</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sos-feed-header">
+              <div class="section-title-group">
+                <span class="section-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                  </svg>
+                </span>
+                <h3 class="section-heading">Real-Time Alert Feed</h3>
+              </div>
+              <button type="button" class="text-toggle-btn" id="clear-alerts-btn">
+                Clear alert history
               </button>
             </div>
-          </div>
 
-          <div class="sos-feed-header">
-            <h3 class="section-heading">Real-Time Alert Feed</h3>
-            <button type="button" class="text-toggle-btn" id="clear-alerts-btn">
-              Clear alert history
-            </button>
-          </div>
-
-          <div class="sos-feed" id="sos-feed" aria-live="polite">
-            <div class="sos-empty-state" id="sos-empty-state">
-              <p>
-                No alerts yet. Try tapping any High Risk or Critical Alert scenario on the left panel to see the instant Trusted Contact SOS handoff.
-              </p>
+            <div class="sos-feed" id="sos-feed" aria-live="polite">
+              <div class="sos-empty-state" id="sos-empty-state">
+                <p>
+                  No alerts yet. Try tapping any High Risk or Critical Alert scenario on the left panel to see the instant Trusted Contact SOS handoff.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -478,7 +550,7 @@
         <div class="call-script-card">
           <strong>Gentle words to say right away:</strong>
           <p id="call-script-body">
-            "Amma / Appa, I saw your Hey Kiddo alert. You did the right thing pausing! Please hang up on that other caller right now—your bank account and family are completely safe."
+            "Amma / Appa, I saw your Hey Kiddo alert. You did the right thing pausing. Please hang up on that other caller right now—your bank account and family are completely safe."
           </p>
         </div>
 
