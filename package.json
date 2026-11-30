@@ -1,0 +1,24 @@
+{
+  "name": "hey-kiddo",
+  "version": "1.0.0",
+  "description": "Hey Kiddo — Zero-key voice-first scam shield PWA and Trusted Contact SOS companion for Indian senior citizens.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "hey-kiddo",
+    "senior-safety",
+    "scam-detection",
+    "pwa",
+    "voice-first",
+    "india"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
