@@ -977,18 +977,12 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
 
   // 1. Digital Arrest / Fake Police-CBI Video Call (CRITICAL)
   const digitalArrestTerms = [
-    'digital arrest',
-    'cbi',
-    'ncb',
-    'ed officer',
-    'enforcement directorate',
-    'cyber police',
-    'mumbai police',
-    'delhi police',
-    'narcotics',
-    'money laundering',
-    'arrest warrant',
-    'supreme court',
+    /\bdigital(?:ly)?\s+arrest(?:ed)?\b/i,
+    /\bunder\s+(?:house\s+)?arrest\b/i,
+    /\barrest\s+warrant\b/i,
+    /\b(?:cbi|ncb|ed\s+officer|enforcement\s+directorate|cyber\s*police|cyber\s*crime|mumbai\s+police|delhi\s+police|narcotics|money\s+laundering|supreme\s+court|virtual\s+court)\b/i,
+    /\b(?:police|officer|customs|trai)\b.{0,45}\b(?:video\s+call|whatsapp|skype|arrest|parcel|drugs|aadhaar|money|pay|fine|bail|verification|case|fir)\b/i,
+    /\b(?:video\s+call|stay\s+on\s+camera|do\s+not\s+disconnect|don't\s+hang\s+up)\b.{0,45}\b(?:police|arrest|case|money|pay|transfer|fine|court|aadhaar)\b/i,
     'customs parcel',
     'fedex',
     'dhl parcel',
@@ -998,21 +992,32 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     'do not disconnect',
     'नकली पुलिस',
     'डिजिटल अरेस्ट',
+    'गिरफ्तारी',
+    'पुलिस',
     'सीबीआई',
     'वीडियो कॉल',
     'गिरफ्तार',
     'ಪೊಲೀಸ್',
+    'ಪೊಲೀಸರು',
     'ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್',
+    'ಅರೆಸ್ಟ್',
+    'ಬಂಧನ',
     'ಸಿಬಿಐ',
     'போலீஸ்',
+    'போலீசார்',
     'சிபிஐ',
     'டிஜிட்டல் அரெஸ்ட்',
+    'அரெஸ்ட்',
+    'கைது',
     'పోలీస్',
+    'పోలీసులు',
     'సీబీఐ',
     'డిజిటల్ అరెస్ట్',
+    'అరెస్ట్',
     'പോലീസ്',
     'സിബിഐ',
-    'ഡിജിറ്റൽ അറസ്റ്റ്'
+    'ഡിജിറ്റൽ അറസ്റ്റ്',
+    'അറസ്റ്റ്'
   ];
   if (matchesAny(lower, digitalArrestTerms)) {
     return { profile: SCENARIO_PROFILES.digital_arrest, links };
@@ -1074,6 +1079,9 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
 
   // 3. Doorstep Fake Delivery Cancellation OTP (HIGH)
   const fakeDeliveryTerms = [
+    /\b(?:cancel|return)\b.{0,30}\b(?:parcel|order|delivery|package)\b/i,
+    /\b(?:delivery|parcel|courier|package|order)\b.{0,40}\b(?:otp|cancel|cancellation|return)\b/i,
+    /\bdelivery\s+(?:boy|guy|man|person|agent|rider)\b.{0,40}\b(?:otp|pin|code)\b/i,
     'cancel parcel',
     'cancel order',
     'cancel delivery',
@@ -1116,6 +1124,8 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     'rustdesk',
     'screen share',
     'screenshare',
+    /\b(?:electricity|power|current|light|gas|water|meter|eb\s*bill)\b.{0,40}\b(?:cut|disconnect|disconnected|off|unpaid|bill|suspend|suspended|update)\b/i,
+    /\b(?:download|install)\b.{0,30}\b(?:app|support|remote|screen)\b/i,
     'electricity',
     'power cut',
     'power disconnect',
@@ -1146,6 +1156,9 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
 
   // 5. Wrong UPI Transfer / Scan QR & Enter PIN to Receive Money (HIGH)
   const upiQrTerms = [
+    /\b(?:scan|qr)\b.{0,35}\b(?:pin|upi|money|receive|pay|rupees|rs|refund|return)\b/i,
+    /\b(?:enter|type|put)\b.{0,25}\b(?:upi\s*)?pin\b.{0,30}\b(?:receive|get|refund|return|cashback|prize|lottery|mistake)\b/i,
+    /\b(?:sent|transferred|credited)\b.{0,30}\b(?:by\s+mistake|mistakenly|wrongly)\b/i,
     'scan qr',
     'qr code',
     'upi pin',
@@ -1184,6 +1197,7 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
 
   // 6. Fake Relative / AI Voice Clone Hospital Emergency (HIGH)
   const relativeEmergencyTerms = [
+    /\b(?:son|daughter|grandson|granddaughter|brother|sister|nephew|niece|relative|friend)\b.{0,45}\b(?:hospital|accident|icu|emergency|bail|surgery|urgent|money|pay|transfer)\b/i,
     'hospital',
     'accident',
     'icu',
@@ -1214,11 +1228,13 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
   ];
   const hasMoneyAsk = matchesAny(lower, [
     'send money',
+    'pay money',
     'transfer',
     'urgent',
     'immediately',
     'upi',
     'cash',
+    'rupees',
     'पैसे',
     'भेजो',
     'तुरंत',
@@ -1237,6 +1253,7 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
 
   // 7. Bank KYC / Pension Account Freeze Urgency Call (HIGH)
   const bankKycTerms = [
+    /\b(?:bank|account|pension|atm|debit\s+card|credit\s+card|pan\s+card|aadhaar|aadhar)\b.{0,40}\b(?:freeze|frozen|block|blocked|suspend|suspended|close|closed|expire|expired|kyc|update|verify|deactivate)\b/i,
     'kyc',
     'pan card update',
     'account freeze',
@@ -1276,7 +1293,7 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     return { profile: SCENARIO_PROFILES.phishing_link, links };
   }
 
-  // 9. General sensitive secret request (OTP, CVV, PIN, Aadhaar, password)
+  // 9. General sensitive secret or payment request (OTP, CVV, PIN, Aadhaar, password, pay money)
   const secretAskTerms = [
     'otp',
     'cvv',
@@ -1286,6 +1303,8 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     'tell code',
     '6 digit',
     '6-digit',
+    /\b(?:asking|asked|wants|wanted|telling|told|saying|said|demanding)\b.{0,45}\b(?:pay|send|transfer|give|share|tell|read)\b.{0,30}\b(?:money|cash|rupees|rs|amount|otp|pin|code|password|details|aadhaar|pan|card)\b/i,
+    /\bshould\s+i\s+(?:pay|send|transfer|give|share|tell|read)\b/i,
     'ओटीपी',
     'ಪಾಸ್ವರ್ಡ್',
     'ಒಟಿಪಿ',
@@ -1294,8 +1313,6 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     'ഒടിപി'
   ];
   const isAskingAboutSafetyOnly = matchesAny(lower, [
-    'should i',
-    'is it safe',
     'tell me about',
     'explain',
     'what is',
@@ -1304,7 +1321,7 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     'namaste',
     'good morning',
     'test'
-  ]) && !matchesAny(lower, ['asking me', 'wants my', 'called me', 'message says', 'link', 'sent me']);
+  ]) && !matchesAny(lower, ['asking', 'wants', 'called', 'got a call', 'message', 'link', 'sent', 'should i pay', 'should i share', 'should i send']);
 
   if (matchesAny(lower, secretAskTerms) && !isAskingAboutSafetyOnly) {
     return { profile: SCENARIO_PROFILES.general_secret_shield, links };
