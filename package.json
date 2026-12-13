@@ -4,7 +4,8 @@
   "description": "Hey Kiddo — Zero-key voice-first scam shield PWA and Trusted Contact SOS companion for Indian senior citizens.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "eval": "node scripts/eval.js"
   },
   "engines": {
     "node": ">=18.0.0"
@@ -19,7 +20,10 @@
   ],
   "license": "MIT",
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^4.21.2",
-    "msedge-tts": "^2.1.1"
+    "msedge-tts": "^2.1.1",
+    "qrcode": "^1.5.4",
+    "sarvamai": "^1.1.23"
   }
 }
