@@ -1985,7 +1985,7 @@ a:focus-visible {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    z-index: 900;
+    z-index: 1000;
   }
 
   .call-overlay[hidden] {
@@ -2143,3 +2143,118 @@ a:focus-visible {
       animation: none;
     }
   }
+
+.sos-shell {
+  position: static;
+  max-height: none;
+  height: auto;
+}
+
+.sos-body,
+.sos-feed,
+.alert-feed {
+  max-height: none;
+  overflow: visible;
+}
+
+/* Mentor Feedback: Deep Royal Indigo Brand Accent + Elderly-Friendly Mic Ripple */
+:root {
+  --bg-card: #FAF9F6;
+  --accent-teal: #1E3A8A;
+  --accent-teal-hover: #1E40AF;
+  --accent-teal-tint: #EEF2FF;
+}
+
+.brand-mark svg path[fill='#1B5E58'] {
+  fill: #1E3A8A;
+}
+
+.voice-hero,
+.mic-stage {
+  overflow: visible;
+}
+
+.mic-button {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.mic-button::before,
+.mic-button::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  transform: scale(0.98);
+  opacity: 0;
+  animation: elder-mic-ripple 2.2s ease-out infinite;
+}
+
+.mic-button::before {
+  border: 3px solid rgba(30, 58, 138, 0.35);
+  box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.14);
+}
+
+.mic-button::after {
+  border: 3px solid rgba(245, 158, 11, 0.28);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+  animation-delay: 1.1s;
+}
+
+.mic-button.is-listening::before,
+.mic-button.listening::before,
+.mic-button[aria-pressed='true']::before {
+  border-color: rgba(180, 35, 24, 0.55);
+  box-shadow: 0 0 0 6px rgba(180, 35, 24, 0.22);
+  animation: elder-mic-ripple-active 1.2s ease-out infinite;
+}
+
+.mic-button.is-listening::after,
+.mic-button.listening::after,
+.mic-button[aria-pressed='true']::after {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.18);
+  animation: elder-mic-ripple-active 1.2s ease-out infinite;
+  animation-delay: 0.6s;
+}
+
+@keyframes elder-mic-ripple {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.85;
+  }
+
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes elder-mic-ripple-active {
+  0% {
+    transform: scale(0.98);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: scale(1.52);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-button::before,
+  .mic-button::after,
+  .mic-button.is-listening::before,
+  .mic-button.listening::before,
+  .mic-button[aria-pressed='true']::before,
+  .mic-button.is-listening::after,
+  .mic-button.listening::after,
+  .mic-button[aria-pressed='true']::after {
+    animation: none;
+    opacity: 0;
+  }
+}
