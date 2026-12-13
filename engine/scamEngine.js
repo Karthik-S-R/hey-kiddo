@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { SarvamAIClient } = require('sarvamai');
 
 /**
  * Hey Kiddo — Local 6-Language Indian Scam Intelligence Engine
@@ -70,6 +71,7 @@ const RISK_META = {
     level: 'CRITICAL',
     tone: 'danger',
     triggerSos: true,
+    confidenceBadge: 'High-Confidence Scam Alert',
     labels: {
       'en-IN': 'Critical Alert — Hang Up Now',
       'hi-IN': 'गंभीर चेतावनी — अभी फ़ोन काटें',
@@ -83,6 +85,7 @@ const RISK_META = {
     level: 'HIGH',
     tone: 'danger',
     triggerSos: true,
+    confidenceBadge: 'High-Confidence Scam Alert',
     labels: {
       'en-IN': 'High Risk — Do Not Share Anything',
       'hi-IN': 'उच्च जोखिम — कुछ भी साझा न करें',
@@ -92,10 +95,25 @@ const RISK_META = {
       'ml-IN': 'വലിയ അപകടം — ഒന്നും പങ്കുവെക്കരുത്'
     }
   },
-  CAUTION: {
-    level: 'CAUTION',
-    tone: 'caution',
+  UNCERTAIN: {
+    level: 'UNCERTAIN',
+    tone: 'uncertain',
     triggerSos: false,
+    confidenceBadge: 'Uncertain — Pause & Check With Guardian',
+    labels: {
+      'en-IN': 'Uncertain — Pause & Check With Family',
+      'hi-IN': 'संदिग्ध — रुकें और परिवार से पूछें',
+      'kn-IN': 'ಅನಿಶ್ಚಿತ — ನಿಲ್ಲಿ ಮತ್ತು ಕುಟುಂಬದವರನ್ನು ಕೇಳಿ',
+      'ta-IN': 'உறுதியற்றது — நிறுத்தி குடும்பத்தாரிடம் கேளுங்கள்',
+      'te-IN': 'అనిశ్చితం — ఆగి కుటుంబ సభ్యులను అడగండి',
+      'ml-IN': 'ഉറപ്പില്ല — നിർത്തി വീട്ടുകാരോട് ചോദിക്കൂ'
+    }
+  },
+  SAFE_WITH_CAUTION: {
+    level: 'SAFE_WITH_CAUTION',
+    tone: 'safe',
+    triggerSos: false,
+    confidenceBadge: 'Verified Safe Pattern',
     labels: {
       'en-IN': 'Safe With Gentle Caution',
       'hi-IN': 'सुरक्षित — बस थोड़ी सावधानी रखें',
@@ -103,19 +121,6 @@ const RISK_META = {
       'ta-IN': 'பாதுகாப்பானது — சிறிய கவனத்துடன் இருக்கவும்',
       'te-IN': 'సురక్షితం — చిన్న జాగ్రత్తతో ఉండండి',
       'ml-IN': 'സുരക്ഷിതം — ചെറിയൊരു ശ്രദ്ധ മതി'
-    }
-  },
-  SAFE: {
-    level: 'SAFE',
-    tone: 'safe',
-    triggerSos: false,
-    labels: {
-      'en-IN': 'Looks Safe — No Danger Found',
-      'hi-IN': 'सब ठीक लग रहा है — कोई खतरा नहीं',
-      'kn-IN': 'ಸುರಕ್ಷಿತವಾಗಿದೆ — ಯಾವುದೇ ಅಪಾಯ ಕಂಡುಬಂದಿಲ್ಲ',
-      'ta-IN': 'பாதுகாப்பாக உள்ளது — ஆபத்து இல்லை',
-      'te-IN': 'సురక్షితంగా ఉంది — ప్రమాదం లేదు',
-      'ml-IN': 'സുരക്ഷിതമാണ് — പേടിക്കേണ്ട കാര്യമില്ല'
     }
   }
 };
@@ -500,7 +505,7 @@ const SCENARIO_PROFILES = {
   genuine_medicine_pin: {
     id: 'genuine_medicine_pin',
     audioId: 'medicine_pin',
-    risk: 'CAUTION',
+    risk: 'SAFE_WITH_CAUTION',
     category: {
       'en-IN': 'Genuine Medicine Delivery 4-Digit Parcel Code',
       'hi-IN': 'असली दवा डिलीवरी का 4 अंकों का पार्सल कोड',
@@ -683,10 +688,72 @@ const SCENARIO_PROFILES = {
     }
   },
 
+  uncertain_check: {
+    id: 'uncertain_check',
+    audioId: null,
+    risk: 'UNCERTAIN',
+    category: {
+      'en-IN': 'Unfamiliar Request — Please Pause & Verify',
+      'hi-IN': 'अनजान अनुरोध — कृपया रुकें और जांच लें',
+      'kn-IN': 'ಅಪರಿಚಿತ ವಿನಂತಿ — ದಯವಿಟ್ಟು ನಿಲ್ಲಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ',
+      'ta-IN': 'தெரியாத கோரிக்கை — தயவுசெய்து நிறுத்தி சரிபார்க்கவும்',
+      'te-IN': 'తెలియని అభ్యర్థన — దయచేసి ఆగి నిర్ధారించుకోండి',
+      'ml-IN': 'അപരിചിതമായ ആവശ്യം — ദയവായി നിർത്തി ഉറപ്പുവരുത്തൂ'
+    },
+    spoken: {
+      'en-IN': 'Please take a calm pause and do not rush, pay, or share any details yet. Because this request is unfamiliar, let us double-check it together first. You can tap the button below to send a quiet check-in to your family guardian.',
+      'hi-IN': 'कृपया थोड़ा रुकिए और अभी जल्दबाज़ी में कोई पैसा, ओटीपी या जानकारी मत दीजिए। यह अनुरोध अनजान लग रहा है, इसलिए पहले परिवार से पूछ लेना अच्छा रहेगा। आप नीचे दिए बटन से शांति से अपने परिवारजन को पूछ सकते हैं।',
+      'kn-IN': 'ದಯವಿಟ್ಟು ಒಂದು ಕ್ಷಣ ನಿಲ್ಲಿ, ಆತುರದಲ್ಲಿ ಹಣ ಕಳುಹಿಸಬೇಡಿ ಅಥವಾ ವಿವರಗಳನ್ನು ಕೊಡಬೇಡಿ. ಇದು ಅಪರಿಚಿತ ವಿನಂತಿಯಂತೆ ಕಾಣುತ್ತಿದೆ, ಆದ್ದರಿಂದ ಮೊದಲು ನಿಮ್ಮ ಕುಟುಂಬದವರನ್ನು ಕೇಳುವುದು ಒಳ್ಳೆಯದು. ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ ಅವರಿಗೆ ಶಾಂತ ಸಂದೇಶ ಕಳುಹಿಸಬಹುದು.',
+      'ta-IN': 'தயவுசெய்து ஒரு நிமிடம் நிறுத்துங்கள், அவசரப்பட்டு பணமோ தகவலோ பகிர வேண்டாம். இது தெரியாத கோரிக்கையாக இருப்பதால் முதலில் குடும்பத்தினரிடம் கேட்டு உறுதி செய்வது நல்லது. கீழே உள்ள பொத்தானை அழுத்தி அமைதியான தகவல் அனுப்பலாம்.',
+      'te-IN': 'దయచేసి ఒక్క క్షణం ఆగండి, తొందరపడి డబ్బు గానీ వివరాలు గానీ ఇవ్వకండి. ఇది తెలియని అభ్యర్థనగా ఉంది కాబట్టి ముందుగా కుటుంబ సభ్యులతో నిర్ధారించుకోవడం మంచిది. కింద ఉన్న బటన్ నొక్కి వారికి సున్నితమైన సమాచారం పంపండి.',
+      'ml-IN': 'ദയവായി ഒരു നിമിഷം നിർത്തൂ, തിരക്കിട്ട് പണമോ വിവരങ്ങളോ നൽകരുത്. ഇതൊരു അപരിചിതമായ ആവശ്യമായതിനാൽ ആദ്യം വീട്ടുകാരോട് ചോദിച്ച് ഉറപ്പുവരുത്തുന്നതാണ് നല്ലത്. താഴെയുള്ള ബട്ടൺ അമർത്തി അവർക്ക് സന്ദേശം അയക്കാം.'
+    },
+    phoneticSpeech: {
+      'en-IN': 'Please take a calm pause and do not rush, pay, or share any details yet. Because this request is unfamiliar, let us double check it together first. You can tap the button below to send a quiet check in to your family guardian.',
+      'hi-IN': 'Kripaya thoda rukiye aur abhi jaldbaazi mein koi paisa, OTP, ya jaankari mat deejiye. Yeh anurodh anjaan lag raha hai, isliye pehle parivaar se pooch lena accha rahega. Aap neeche diye button se shaanti se apne parivaarjan ko pooch sakte hain.',
+      'kn-IN': 'Dayavittu ondu kshana nilli, aaturadalli hana kaluhisabedi athava vivaragalannu kodabedi. Idu aparichita vinantiyante kaanuttide, aaddarinda modalu nimma kutumbadavarannu keluvudu olleyadu.',
+      'ta-IN': 'Thayavu seidhu oru nimidam niruththungal, avasarappattu panamo thagavalo pagiraadheergal. Idhu theriyaadha korikkaiyaaga iruppadhaal mudhalil kudumbaththinaridam kettu urudhi seivadhu nalladhu.',
+      'te-IN': 'Dayachesi okka kshanam aagandi, thondarapadi dabbu gaanee vivaraalu gaanee ivvakandi. Idi teliyani abhyardhanagaa undi kaabatti mundugaa kutumba sabhyulatho nirdhaarinchukovadam manchidi.',
+      'ml-IN': 'Dayavaayi oru nimisham nirthoo, thirakkittu panamo vivarangalo nalkaruthu. Idhoru aparichithamaaya aavashyamaayathinaal aadyam veettukaarodu chodhichu urappu varuththunnathaanu nallathu.'
+    },
+    steps: {
+      'en-IN': [
+        'Do not pay, tap unknown links, or share any codes while someone rushes you.',
+        'Tap "Send Quiet Check-In to Guardian" below to let your family review this calmly.',
+        'Any genuine caller or service can wait until you verify with your family.'
+      ],
+      'hi-IN': [
+        'जब कोई जल्दी मचाए तो तुरंत पैसे न भेजें, लिंक न छुएं और कोई कोड न बताएं।',
+        'नीचे "परिवार को शांत संदेश भेजें" दबाकर उनकी राय लें।',
+        'असली सेवाएं आपके परिवार से पूछने तक इंतजार कर सकती हैं।'
+      ],
+      'kn-IN': [
+        'ಯಾರಾದರೂ ಆತುರಪಡಿಸಿದಾಗ ತಕ್ಷಣ ಹಣ ಕಳುಹಿಸಬೇಡಿ ಅಥವಾ ಕೋಡ್ ಹೇಳಬೇಡಿ.',
+        'ಕೆಳಗಿನ "ರಕ್ಷಕರಿಗೆ ಶಾಂತ ಸಂದೇಶ ಕಳುಹಿಸಿ" ಬಟನ್ ಒತ್ತಿ ಕುಟುಂಬದವರ ಸಲಹೆ ಪಡೆಯಿರಿ.',
+        'ನಿಜವಾದ ಸೇವೆಯಾಗಿದ್ದರೆ ಅವರು ನೀವು ಖಚಿತಪಡಿಸುವವರೆಗೆ ಕಾಯುತ್ತಾರೆ.'
+      ],
+      'ta-IN': [
+        'அவசரப்படுத்தும்போது உடனே பணம் அனுப்பவோ குறியீடு பகிரவோ வேண்டாம்.',
+        'கீழே உள்ள பொத்தானைத் தட்டி குடும்பத்தினருக்கு அமைதியான தகவல் அனுப்புங்கள்.',
+        'உண்மையான சேவை என்றால் நீங்கள் உறுதிப்படுத்தும் வரை காத்திருப்பார்கள்.'
+      ],
+      'te-IN': [
+        'ఎవరైనా తొందరపెట్టినప్పుడు వెంటనే డబ్బు పంపకండి లేదా కోడ్ చెప్పకండి.',
+        'కింద ఉన్న బటన్ ద్వారా కుటుంబ సభ్యులకు సున్నితమైన చెక్-ఇన్ పంపండి.',
+        'నిజమైన సేవ అయితే మీరు నిర్ధారించుకునే వరకు వేచి ఉంటారు.'
+      ],
+      'ml-IN': [
+        'ആരെങ്കിലും തിരക്കുകൂട്ടുമ്പോൾ ഉടൻ പണം അയക്കുകയോ കോഡ് പറയുകയോ ചെയ്യരുത്.',
+        'താഴെയുള്ള ബട്ടൺ വഴി പ്രിയപ്പെട്ടവർക്ക് സന്ദേശം അയച്ച് ഉറപ്പുവരുത്തൂ.',
+        'യഥാർത്ഥ സേവനമാണെങ്കിൽ നിങ്ങൾ ഉറപ്പുവരുത്തുന്നത് വരെ അവർ കാത്തിരിക്കും.'
+      ]
+    }
+  },
+
   safe_general: {
     id: 'safe_general',
     audioId: 'fallback_safe',
-    risk: 'SAFE',
+    risk: 'SAFE_WITH_CAUTION',
     category: {
       'en-IN': 'Calm Safety Check — Everything Looks Fine',
       'hi-IN': 'सामान्य जांच — सब सुरक्षित लग रहा है',
@@ -1293,7 +1360,7 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     return { profile: SCENARIO_PROFILES.phishing_link, links };
   }
 
-  // 9. General sensitive secret or payment request (OTP, CVV, PIN, Aadhaar, password, pay money)
+  // 9. General sensitive secret request (OTP, CVV, PIN, Aadhaar, PAN, password, bank card details)
   const secretAskTerms = [
     'otp',
     'cvv',
@@ -1303,8 +1370,8 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     'tell code',
     '6 digit',
     '6-digit',
-    /\b(?:asking|asked|wants|wanted|telling|told|saying|said|demanding)\b.{0,45}\b(?:pay|send|transfer|give|share|tell|read)\b.{0,30}\b(?:money|cash|rupees|rs|amount|otp|pin|code|password|details|aadhaar|pan|card)\b/i,
-    /\bshould\s+i\s+(?:pay|send|transfer|give|share|tell|read)\b/i,
+    /\b(?:asking|asked|wants|wanted|telling|told|saying|said|demanding)\b.{0,45}\b(?:give|share|tell|read|send)\b.{0,30}\b(?:otp|pin|code|password|bank\s*details|card\s*details|aadhaar|pan\s*card|cvv)\b/i,
+    /\bshould\s+i\s+(?:give|share|tell|read)\b.{0,30}\b(?:otp|pin|code|password|cvv|aadhaar|pan|card)\b/i,
     'ओटीपी',
     'ಪಾಸ್ವರ್ಡ್',
     'ಒಟಿಪಿ',
@@ -1313,40 +1380,266 @@ function classifyLocally(text, explicitScenarioId, languageCode = 'en-IN') {
     'ഒടിപി'
   ];
   const isAskingAboutSafetyOnly = matchesAny(lower, [
-    'tell me about',
-    'explain',
-    'what is',
-    'hello',
-    'hi ',
-    'namaste',
-    'good morning',
-    'test'
-  ]) && !matchesAny(lower, ['asking', 'wants', 'called', 'got a call', 'message', 'link', 'sent', 'should i pay', 'should i share', 'should i send']);
+    /\btell me about\b/i,
+    /\bexplain\b/i,
+    /\bwhat is\b/i,
+    /\bhello\b/i,
+    /\bhi\b/i,
+    /\bnamaste\b/i,
+    /\bgood morning\b/i,
+    /\btest\b/i
+  ]) && !matchesAny(lower, ['asking', 'wants', 'called', 'got a call', 'message', 'link', 'sent', 'should i pay', 'should i share', 'should i send', 'bhejo', 'paisa', 'paise', 'rupaye', 'duddu', 'panam', 'dabbu']);
 
   if (matchesAny(lower, secretAskTerms) && !isAskingAboutSafetyOnly) {
     return { profile: SCENARIO_PROFILES.general_secret_shield, links };
   }
 
-  // 10. Calm Safe Fallback
+  // 10. Calibrated Amber UNCERTAIN guardrail: unfamiliar caller/money/link/code/urgency never defaults to Safe
+  if (hasSuspiciousUncertainCues(lower, links) && !isAskingAboutSafetyOnly) {
+    return { profile: SCENARIO_PROFILES.uncertain_check, links };
+  }
+
+  // 11. Calm Safe Fallback (only for benign greetings or general safety questions)
   return { profile: SCENARIO_PROFILES.safe_general, links };
+}
+
+/**
+ * Masks sensitive Aadhaar, PAN, bank account/card, and contextual OTPs/PINs
+ * before storing, analyzing in cloud LLMs, or broadcasting to the Guardian feed.
+ */
+function redactPII(text) {
+  if (typeof text !== 'string' || !text) {
+    return { redactedText: '', piiRedacted: false };
+  }
+  let updated = text;
+
+  // 16-digit card numbers (spaced or hyphenated) -> [ACCOUNT REDACTED]
+  updated = updated.replace(/\b\d{4}(?:[\s-]\d{4}){3}\b/g, '[ACCOUNT REDACTED]');
+
+  // 12-digit Aadhaar numbers (formatted 4-4-4 or 4 4 4) -> [AADHAAR REDACTED]
+  updated = updated.replace(/\b\d{4}[\s-]\d{4}[\s-]\d{4}\b/g, '[AADHAAR REDACTED]');
+
+  // Unformatted 13-18 digit bank account/card numbers -> [ACCOUNT REDACTED]
+  updated = updated.replace(/\b\d{13,18}\b/g, '[ACCOUNT REDACTED]');
+
+  // Unformatted 12-digit number: account context -> [ACCOUNT REDACTED], otherwise [AADHAAR REDACTED]
+  updated = updated.replace(/\b(\d{12})\b/g, (_match, _digits, offset, fullStr) => {
+    const prefix = fullStr.slice(Math.max(0, offset - 32), offset).toLowerCase();
+    if (/(?:bank|account|acct|a\/c|card|ifsc|acc)\b/.test(prefix)) {
+      return '[ACCOUNT REDACTED]';
+    }
+    return '[AADHAAR REDACTED]';
+  });
+
+  // 10-11 digit bank account/card numbers -> [ACCOUNT REDACTED]
+  updated = updated.replace(/\b\d{10,11}\b/g, '[ACCOUNT REDACTED]');
+
+  // Indian PAN numbers ([A-Z]{5}[0-9]{4}[A-Z]) -> [PAN REDACTED]
+  updated = updated.replace(/\b[A-Za-z]{5}[0-9]{4}[A-Za-z]\b/g, '[PAN REDACTED]');
+
+  // 4-6 digit OTPs/codes when adjacent to OTP/code/verification/pin words -> [OTP REDACTED]
+  updated = updated.replace(
+    /(\b(?:otp|one[\s-]*time[\s-]*password|code|verification(?:\s+code)?|pin|passcode|mpin|cvv)\b(?:\s+(?:is|number|no\.?|code|pin|for))?[\s:=#-]*)\b(\d{4,6})\b/gi,
+    '$1[OTP REDACTED]'
+  );
+  updated = updated.replace(
+    /\b(\d{4,6})\b([\s-]*(?:is\s+(?:my|the|your)\s+)?\b(?:otp|code|verification(?:\s+code)?|pin|passcode|mpin)\b)/gi,
+    '[OTP REDACTED]$2'
+  );
+
+  return {
+    redactedText: updated,
+    piiRedacted: updated !== text
+  };
+}
+
+/**
+ * Detects unfamiliar money, caller, link, code, or urgency cues so they pause
+ * as UNCERTAIN instead of falsely defaulting to Safe.
+ */
+function hasSuspiciousUncertainCues(text, links = []) {
+  const lower = String(text || '').toLowerCase();
+  if (!lower) return false;
+  if (Array.isArray(links) && links.some((link) => !link.trusted)) {
+    return true;
+  }
+
+  const cuePatterns = [
+    /\b(?:pay|payment|send|transfer|deposit|donate|donation|fee|fine|charge|charges|rupees|rupaye|rs\.?|inr|upi|money|cash|amount|emi|loan|refund|cashback|prize|lottery|reward|bonus|scholarship|subsidy|investment|crypto|gift\s*card|paise|paisa|bhejo|bhejna|duddu|kalsi|panam|anuppu|dabbu|pampu)\b/i,
+    /₹\s*\d+/,
+    /\b(?:unknown\s+(?:caller|number|person|man|woman|message)|stranger|someone\s+(?:called|texted|messaged|is\s+asking|wants)|new\s+number|caller|whatsapp\s+(?:call|message)|sms|text\s+message|anjaan)\b/i,
+    /\b(?:urgent|urgently|immediately|right\s+now|today\s+only|tonight|hurry|last\s+chance|deadline|expire|expiring|verify|verification|confirm|update|link|click|tap|install|download|app|form|aadhaar|aadhar|pan|bank|account|card|pin|code|otp|kyc|abhi|turant|takshana)\b/i,
+    /\[(?:otp|aadhaar|pan|account)\s+redacted\]/i,
+    /(?:पैसे|रुपये|भुगतान|फ़ोन|कॉल|मैसेज|लिंक|तुरंत|जल्दी|खाता|ಪೈಸೆ|ಹಣ|ಕರೆ|ಮೆಸೇಜ್|ಲಿಂಕ್|ತಕ್ಷಣ|பணம்|அழைப்பு|செய்தி|லிங்க்|உடனே|డబ్బు|రూపాయలు|కాల్|మెసేజ్|లింక్|వెంటనే|പണം|രൂപ|കോൾ|മെസ്സേജ്|ലിങ്ക്|ഉടൻ)/
+  ];
+  return matchesAny(lower, cuePatterns);
 }
 
 /**
  * Checks whether a real optional API key is configured (ignoring placeholders).
  */
 function getOptionalKeyConfig() {
+  const sarvam = (process.env.SARVAM_API_KEY || '').trim();
   const gemini = (process.env.GEMINI_API_KEY || '').trim();
   const openai = (process.env.OPENAI_API_KEY || '').trim();
+  const hasSarvam = Boolean(sarvam && !sarvam.includes('your_optional'));
   const hasGemini = Boolean(gemini && !gemini.includes('your_optional'));
   const hasOpenAi = Boolean(openai && !openai.includes('your_optional'));
 
   return {
+    hasSarvam,
     hasGemini,
     hasOpenAi,
-    anyConfigured: hasGemini || hasOpenAi,
+    anyConfigured: hasSarvam || hasGemini || hasOpenAi,
+    sarvamKey: hasSarvam ? sarvam : null,
     geminiKey: hasGemini ? gemini : null,
     openaiKey: hasOpenAi ? openai : null
   };
+}
+
+function sanitizeHistory(history) {
+  if (!Array.isArray(history)) return [];
+  return history
+    .slice(-5)
+    .map((turn) => {
+      if (!turn || typeof turn !== 'object') return null;
+      const role = turn.role === 'assistant' ? 'assistant' : 'user';
+      const cleaned = sanitizeInput(String(turn.text || turn.content || ''), 800);
+      if (!cleaned) return null;
+      const { redactedText } = redactPII(cleaned);
+      return { role, content: redactedText };
+    })
+    .filter(Boolean);
+}
+
+/**
+ * Layer 2 Live Multi-Turn Reasoning powered by Sarvam AI (sarvam-105b).
+ * Falls back cleanly to the Layer 1 local result on any timeout or error.
+ */
+async function maybeReasonWithSarvam({ text, languageCode, history, localResult, piiRedacted }) {
+  const keys = getOptionalKeyConfig();
+  if (!keys.hasSarvam || !text) {
+    return localResult;
+  }
+
+  const langInfo = SUPPORTED_LANGUAGES[languageCode] || SUPPORTED_LANGUAGES['en-IN'];
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 7000);
+
+  try {
+    const client = new SarvamAIClient({ apiSubscriptionKey: keys.sarvamKey });
+    const systemPrompt = [
+      'You are Hey Kiddo, a calm, respectful younger Indian family ally protecting a senior citizen from phone, WhatsApp, SMS, and doorstep scams.',
+      `Respond in ${langInfo.label} (${langInfo.code}). Understand natural Indian code-switching (Hinglish, Kanglish, Tanglish, Tenglish, Manglish).`,
+      'Use warm, plain, caring everyday words. NEVER use technical jargon like API, regex, heuristic, payload, JSON, or LLM.',
+      'STRICT ANTI-HALLUCINATION RULES:',
+      '1. NEVER invent or guess any person name (no Ramesh, no fake caller names), family relationship or title (no Ajja, Ajji, Dada, Dadi, Appa, Amma, beta\'s father), bank name, or rupee amount unless the user explicitly wrote or said it. Always address the user respectfully in neutral second-person (for example "you" or "please", in Hindi "आप" or "कृपया", in Kannada "ನೀವು" or "ದಯವಿಟ್ಟು").',
+      '2. NEVER use slashes (/) in spokenResponse because voice synthesis reads slashes literally. Write natural spoken words like "or" instead of slashes.',
+      '3. EXPLICIT UNCERTAINTY RULE: If the user\'s message lacks clear details or you are not sure what is happening, explicitly state in their language that you are not sure or do not have enough details yet, advise pausing before acting, ask ONE brief clarifying question, and classify strictly as "UNCERTAIN".',
+      'Remember prior turns in the conversation so follow-up questions keep full context.',
+      'Classify strictly into ONE of 4 riskLevel values: "SAFE_WITH_CAUTION", "UNCERTAIN", "HIGH", or "CRITICAL".',
+      '- "CRITICAL": Imminent intimidation or extortion (Fake Police, CBI, ED, Customs, Digital Arrest video call, arrest warrant, immediate severe threat).',
+      '- "HIGH": Clear scam pattern (asking for 6-digit OTP, UPI PIN, CVV, ATM PIN, bank password, installing AnyDesk, QuickSupport, or TeamViewer, suspicious phishing link, fake bank KYC or account freeze threat, scan QR or enter PIN to receive money, or relative hospital emergency money ask).',
+      '- "UNCERTAIN": Unfamiliar or ambiguous request involving money, fees, donations, unknown callers, or unverified requests lacking clear details—advise pausing before acting and checking with their guardian.',
+      '- "SAFE_WITH_CAUTION": ONLY verified safe patterns such as a known pharmacy 4-digit doorstep medicine delivery code after checking the medicine bag (Apollo Pharmacy, MedPlus, 1mg, PharmEasy) or benign greetings and general safety questions.',
+      'CRITICAL RULE: NEVER classify an unfamiliar request involving money, payments, OTPs, PINs, links, urgency, KYC, or threats as "SAFE_WITH_CAUTION".',
+      `Layer 1 local safety check: riskLevel=${localResult.riskLevel}, scenarioId=${localResult.scenarioId}, category="${localResult.categoryLabel}".`,
+      'Return valid JSON ONLY with keys: riskLevel, categoryLabel, spokenResponse (2-4 short warm sentences), actionSteps (array of 2-3 short plain steps).'
+    ].join('\n');
+
+    const priorTurns = sanitizeHistory(history);
+    const messages = [
+      { role: 'system', content: systemPrompt },
+      ...priorTurns,
+      { role: 'user', content: text }
+    ];
+
+    const completion = await client.chat.completions(
+      {
+        model: 'sarvam-105b',
+        messages,
+        temperature: 0.25,
+        max_tokens: 450,
+        reasoning_effort: 'low',
+        response_format: { type: 'json_object' }
+      },
+      {
+        timeoutInSeconds: 7,
+        maxRetries: 0,
+        abortSignal: controller.signal
+      }
+    );
+
+    const rawContent = completion?.choices?.[0]?.message?.content;
+    if (!rawContent || typeof rawContent !== 'string') {
+      return localResult;
+    }
+
+    const parsed = JSON.parse(rawContent);
+    const validRisks = ['SAFE_WITH_CAUTION', 'UNCERTAIN', 'HIGH', 'CRITICAL'];
+    let chosenRisk = validRisks.includes(parsed.riskLevel) ? parsed.riskLevel : localResult.riskLevel;
+
+    // Enforce safety calibration floor: never downgrade Layer 1 HIGH/CRITICAL or allow SAFE on suspicious cues.
+    if (localResult.riskLevel === 'CRITICAL') {
+      chosenRisk = 'CRITICAL';
+    } else if (localResult.riskLevel === 'HIGH' && (chosenRisk === 'SAFE_WITH_CAUTION' || chosenRisk === 'UNCERTAIN')) {
+      chosenRisk = 'HIGH';
+    } else if (
+      chosenRisk === 'SAFE_WITH_CAUTION' &&
+      localResult.scenarioId !== 'genuine_medicine_pin' &&
+      (localResult.riskLevel === 'UNCERTAIN' ||
+        piiRedacted ||
+        hasSuspiciousUncertainCues(text, localResult.detectedLinks))
+    ) {
+      chosenRisk = 'UNCERTAIN';
+    }
+
+    // Preserve verified Apollo/pharmacy doorstep medicine pattern when no follow-up scam escalation occurred.
+    if (
+      localResult.scenarioId === 'genuine_medicine_pin' &&
+      chosenRisk === 'UNCERTAIN' &&
+      priorTurns.length === 0
+    ) {
+      chosenRisk = 'SAFE_WITH_CAUTION';
+    }
+
+    const riskMeta = RISK_META[chosenRisk] || RISK_META.UNCERTAIN;
+    const rawSpoken = sanitizeInput(parsed.spokenResponse || '', 750);
+    // Replace any literal slashes between words so TTS never reads "slash" aloud
+    const spoken = rawSpoken.replace(/\s*\/\s*/g, languageCode === 'en-IN' ? ' or ' : ', ').trim();
+    if (!spoken || spoken.length < 15) {
+      return localResult;
+    }
+
+    const category = sanitizeInput(parsed.categoryLabel || '', 140) || localResult.categoryLabel;
+    const steps = Array.isArray(parsed.actionSteps)
+      ? parsed.actionSteps
+        .map((s) => sanitizeInput(String(s || ''), 180))
+        .filter(Boolean)
+        .slice(0, 4)
+      : localResult.actionSteps;
+
+    return {
+      ...localResult,
+      riskLevel: riskMeta.level,
+      tone: riskMeta.tone,
+      confidenceBadge: riskMeta.confidenceBadge,
+      riskLabel: riskMeta.labels[languageCode] || riskMeta.labels['en-IN'],
+      categoryLabel: category,
+      spokenResponse: spoken,
+      phoneticSpeech: spoken,
+      actionSteps: steps.length > 0 ? steps : localResult.actionSteps,
+      triggerSos: riskMeta.triggerSos,
+      audioUrl: null,
+      engineUsed: 'sarvam-hybrid',
+      enhancedByOptionalKey: true
+    };
+  } catch (err) {
+    console.warn('[Analyze] Sarvam reasoning fallback -> local-offline:', err?.message || err);
+    return localResult;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /**
@@ -1413,25 +1706,28 @@ async function maybeEnhanceWithGemini(text, languageCode, localResult) {
 /**
  * Primary analysis entry point used by POST /api/analyze.
  */
-async function analyzeMessage({ text, language = 'en-IN', scenarioId = null, source = 'voice' }) {
+async function analyzeMessage({
+  text,
+  language = 'en-IN',
+  scenarioId = null,
+  cardId = null,
+  source = 'voice',
+  history = []
+}) {
   const langCode = normalizeLanguage(language);
   const cleanText = sanitizeInput(text, 1500);
+  const { redactedText, piiRedacted } = redactPII(cleanText);
   const cleanSource = sanitizeInput(source, 40) || 'voice';
 
-  const { profile, links } = classifyLocally(cleanText, scenarioId, langCode);
-  const riskMeta = RISK_META[profile.risk] || RISK_META.SAFE;
+  const { profile, links } = classifyLocally(redactedText, scenarioId, langCode);
+  const riskMeta = RISK_META[profile.risk] || RISK_META.SAFE_WITH_CAUTION;
   const langConfig = SUPPORTED_LANGUAGES[langCode];
   const audioId = profile.audioId || profile.id;
-  const candidateAudioUrl = `/audio/${langCode}/${audioId}.mp3`;
-  const candidateAudioPath = path.join(
-    __dirname,
-    '..',
-    'public',
-    'audio',
-    langCode,
-    `${audioId}.mp3`
-  );
-  const audioUrl = fs.existsSync(candidateAudioPath) ? candidateAudioUrl : null;
+  const candidateAudioUrl = audioId ? `/audio/${langCode}/${audioId}.mp3` : null;
+  const candidateAudioPath = audioId
+    ? path.join(__dirname, '..', 'public', 'audio', langCode, `${audioId}.mp3`)
+    : null;
+  const audioUrl = candidateAudioPath && fs.existsSync(candidateAudioPath) ? candidateAudioUrl : null;
 
   const baseResult = {
     scenarioId: profile.id,
@@ -1441,10 +1737,12 @@ async function analyzeMessage({ text, language = 'en-IN', scenarioId = null, sou
     wakePhrase: langConfig.wakePhrase,
     ttsFallbackOrder: langConfig.ttsFallbackOrder,
     source: cleanSource,
-    inputText: cleanText,
-    safeInputHtml: escapeHtml(cleanText),
+    inputText: redactedText,
+    safeInputHtml: escapeHtml(redactedText),
+    piiRedacted,
     riskLevel: riskMeta.level,
     tone: riskMeta.tone,
+    confidenceBadge: riskMeta.confidenceBadge,
     riskLabel: riskMeta.labels[langCode] || riskMeta.labels['en-IN'],
     categoryLabel: profile.category[langCode] || profile.category['en-IN'],
     spokenResponse: profile.spoken[langCode] || profile.spoken['en-IN'],
@@ -1458,15 +1756,37 @@ async function analyzeMessage({ text, language = 'en-IN', scenarioId = null, sou
       ...link,
       safeUrlText: escapeHtml(link.url)
     })),
+    engineUsed: 'local-offline',
     enhancedByOptionalKey: false,
     analyzedAt: new Date().toISOString()
   };
 
-  if (!cleanText && !scenarioId) {
+  if (!redactedText && !scenarioId) {
     return baseResult;
   }
 
-  return maybeEnhanceWithGemini(cleanText, langCode, baseResult);
+  const isPresetScenarioOrCard = Boolean(
+    scenarioId ||
+      cardId ||
+      cleanSource === 'scenario-chip' ||
+      cleanSource === 'message-card' ||
+      cleanSource === 'screen-capture'
+  );
+  const isCustomOrMultiTurn =
+    !isPresetScenarioOrCard || (Array.isArray(history) && history.length > 0);
+  const keys = getOptionalKeyConfig();
+
+  if (isCustomOrMultiTurn && keys.hasSarvam) {
+    return maybeReasonWithSarvam({
+      text: redactedText,
+      languageCode: langCode,
+      history,
+      localResult: baseResult,
+      piiRedacted
+    });
+  }
+
+  return maybeEnhanceWithGemini(redactedText, langCode, baseResult);
 }
 
 module.exports = {
@@ -1477,6 +1797,7 @@ module.exports = {
   normalizeLanguage,
   sanitizeInput,
   escapeHtml,
+  redactPII,
   inspectLinks,
   getOptionalKeyConfig,
   analyzeMessage
